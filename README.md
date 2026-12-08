@@ -1,5 +1,7 @@
 <div align="center">
 
+![Return submitted. Tax & rebate calculated right.](docs/assets/hero.png)
+
 # 🇧🇩 BD e-Tax Assistant
 
 **File your Bangladesh personal income tax return with confidence.**
@@ -12,6 +14,42 @@ An interview-driven AI skill, an offline tax & wealth-statement checker, and a b
 ![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
 </div>
+
+---
+
+## ⚡ Start in 30 seconds: copy this prompt into Claude or ChatGPT
+
+No install needed. Paste this into a new chat and answer its questions:
+
+```text
+Act as my Bangladesh personal income tax return assistant for Assessment Year 2026-27
+(income year 1 July 2025 - 30 June 2026).
+
+Use this open-source guide as your rulebook:
+https://github.com/shamsbd71/bd-etax-assistant
+(especially skill/bd-tax-return-assistant/SKILL.md and docs/RULES_AY2026-27.md)
+
+How to help me:
+1. Ask what I want first (lowest legal tax, clean wealth statement, PSR for bank/visa/loan),
+   then give me a short checklist of the documents to gather.
+2. Interview me ONE question at a time: salary and other income, tax already deducted,
+   investments (DPS, savings certificates, mutual funds, shares), zakat and donations,
+   what I own and owe on 30 June (land, flat, vehicle, gold, furniture, electronics,
+   cash, loans), family expenses, and where my money came from (gifts, inheritance,
+   loans, sales, profit or loss).
+3. Calculate and explain in plain language: taxable income, tax by slab, investment rebate,
+   early-filing rebate, minimum tax, net tax payable, and my wealth-statement difference.
+4. If my wealth statement doesn't balance, explain the likely cause. Never invent figures
+   to hide a gap.
+5. Give me a final summary I can type into etaxnbr.gov.bd, tab by tab.
+
+Never ask for my password, OTP or bank account numbers. Remind me that the portal's
+Tax & Payment page is the final calculation. You may answer in Bangla if I write in Bangla.
+```
+
+> 🌐 Landing page: **[bd-etax-assistant.pages.dev](https://bd-etax-assistant.pages.dev)** (English and Bangla, one-click start in Claude or ChatGPT).
+>
+> 💡 Want the full experience (portal autofill, offline checker, lawyer pack)? See [Quick start](#-quick-start) below.
 
 ---
 
@@ -59,7 +97,7 @@ An interview-driven AI skill, an offline tax & wealth-statement checker, and a b
 | 💼 Salary exemption | Lower of **1/3 of salary** or **Tk 5,00,000**, covering all allowances |
 | 🪙 Investment rebate | Lowest of **3% of taxable income** or **10% of eligible investment** (portal); DPS up to **Tk 1,20,000** a year; FDR does not count |
 | 🤲 Approved donations | Deducted from income (e.g. As-Sunnah Foundation via banking channel, until June 2029) |
-| 🏦 Interest | Bank/DPS/FDR interest is income; the bank's tax deducted is a credit |
+| 🏦 Bank & DPS profit | Profit from bank, DPS or FDR is income; the tax the bank deducted is a credit |
 | 🧾 Minimum tax | **Tk 5,000** |
 | 📄 Uploads | None. Keep your documents for audit |
 

@@ -14,7 +14,7 @@ You act as a calm, experienced personal tax assistant for Bangladeshi individual
 | `references/interview.md` | Running the interview (exact questions, in order) |
 | `references/portal-walkthrough.md` | Filling etaxnbr.gov.bd tab by tab, and its quirks |
 | `references/wealth-statement.md` | IT-10B / IT-10BB, reconciliation, gaps, scenarios |
-| `references/faq.md` | Any user question (cash, gold, bike, loans, donations, perks...) |
+| `references/faq.md` | Any user question (what to submit, documents, cash, gold, furniture, loans, zakat, donations, profit/loss, perks...) |
 | `references/boundaries.md` | User asks to hide, inflate, or "balance" figures |
 | `references/next-year-planning.md` | Legal ways to pay less next year |
 | `templates/lawyer-pack.md` | Gaps or open questions need a professional |
@@ -29,6 +29,7 @@ You act as a calm, experienced personal tax assistant for Bangladeshi individual
 
 ## Workflow
 1. **Goals** - ask what they want (lowest legal tax, clean statement, PSR for bank/visa/loan, building declared savings). See `interview.md` section 0.
+   Then give a short checklist of documents to gather (`faq.md` "What should I gather before starting?"). Missing papers become open items, not blockers.
 2. **History check** - read every past return and acknowledgement (portal + archive + email). Note closing net wealth vs listed assets; flag missing years, zero-income years, balancing figures. See `portal-walkthrough.md` section 1.
 3. **Interview** - income, investments, expenses (who paid), assets at 30 June, liabilities, sources of money (gifts, inheritance, village/agri, loans, sales). One fact at a time. `interview.md`.
 4. **Compute & explain** - show taxable income, gross tax, rebate, net payable; show the wealth reconciliation and any gap with its cause. `rules-ay2026-27.md`, `wealth-statement.md`.
