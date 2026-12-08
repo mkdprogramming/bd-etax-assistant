@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD e-Tax Assistant</title>
+<meta name="description" content="Submit your Bangladesh personal income tax return (AY 2026-27) with confidence. One free prompt turns Claude or ChatGPT into a patient tax assistant: what to submit, which papers you need, zakat and donations, gifts, assets and loans, every figure explained.">
+<meta property="og:url" content="https://bd-etax-assistant.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Return submitted. Tax & rebate calculated right.">
+<meta property="og:description" content="One free prompt for your Bangladesh tax return. Every number explained before you submit.">
+<meta property="og:image" content="https://bd-etax-assistant.pages.dev/assets/hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bd-etax-assistant.pages.dev/assets/hero.png">
+<meta name="theme-color" content="#04231a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, calm and trustworthy: a public service people share
+   IDEA   the moment you hold a submitted acknowledgement, and the wealth statement line that gets you there
+   PICTURE the stamped receipt (hero image) rising out of a dark green hero; later a ledger that balances to zero
+   COLOUR night green #04231a hero, white body, flag green fields, flag red underline, mint #5ee0a1 action colour
+   TYPE   Instrument Serif display (Noto Serif Bengali), Inter text (Noto Sans Bengali)
+   LAYOUT laptop: centred headline, sub, two buttons, then the receipt overlapping into the white page; phone: same order, stacked */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a0d0c);--ink:light-dark(#0e1311,#eef2f0);--mute:light-dark(#56605b,#a3aca7);
+  --line:light-dark(#e3e7e5,#232a27);--tint:light-dark(#f2f6f4,#121815);
+  --night:#04231a;--green:#006a4e;--field:light-dark(#006a4e,#003a2b);--mint:#5ee0a1;--red:#f42a41;
+  --onf-mute:#b9dccf;--paper:light-dark(#ffffff,#141a17);--found:light-dark(#00704f,#4fd8a4);--alarm:light-dark(#d9142c,#ff5d6e);
+  --serif:"Instrument Serif",Georgia,serif;
+  --text:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[data-lang=bn]{--serif:"Noto Serif Bengali",serif;--text:"Noto Sans Bengali",system-ui,sans-serif}
+html[data-lang=en] [lang=bn],html[data-lang=bn] [lang=en]{display:none!important}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(88px,11vw,168px);padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.in{max-width:1200px;margin:0 auto}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.02}
+html[data-lang=bn] h1,html[data-lang=bn] h2{font-weight:600;letter-spacing:0;line-height:1.25}
+h2{font-size:clamp(40px,5.4vw,72px)}
+h3{font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.sub{font-size:clamp(18px,1.6vw,21px);color:var(--mute);line-height:1.55;max-width:60ch}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,96px);align-items:end;margin-bottom:clamp(48px,6vw,88px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* nav */
+nav{position:absolute;top:0;left:0;right:0;z-index:30;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+nav .bar{display:flex;align-items:center;justify-content:space-between;height:76px;padding-inline:max(5vw,20px)}
+.mark{display:flex;gap:12px;align-items:center;font-weight:600;font-size:17px;text-decoration:none;letter-spacing:-.01em}
+.mark svg{width:30px;height:20px;border-radius:3px;flex:none}
+.nr{display:flex;gap:12px;align-items:center}
+.lang{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
+.lang button{border:0;background:none;cursor:pointer;font-size:14px;font-weight:600;padding:6px 13px;border-radius:999px;color:rgba(255,255,255,.75);min-height:34px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--night)}
+.lang .b{font-family:"Noto Sans Bengali",sans-serif}
+nav .gh{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-weight:600;font-size:15px;color:#fff;opacity:.9;min-height:44px}
+nav .gh:hover{opacity:1}
+nav .gh svg{width:20px;height:20px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:background .2s,box-shadow .2s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.lang button:focus-visible,.textbtn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+.mint{background:var(--mint);color:#03251a}
+.mint:hover{background:#7eeab6}
+.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.line:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.go{background:var(--green);color:#fff}
+.go:hover{background:#00573f}
+.sm{min-height:38px;padding:0 16px;font-size:14px}
+.textbtn{background:none;border:0;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 6px}
+
+/* hero */
+.hero{position:relative;background:var(--night);color:#fff;text-align:center;overflow:hidden;padding-top:clamp(128px,11vw,168px);padding-bottom:clamp(200px,20vw,300px)}
+.hero::before{content:"";position:absolute;left:50%;top:38%;width:min(1100px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(244,42,65,.22),rgba(244,42,65,0) 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,rgba(0,106,78,.55),rgba(0,106,78,0) 60%);pointer-events:none}
+.hero .in{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(94,224,161,.55);color:var(--mint);font-size:15px;font-weight:500}
+.badge svg{width:16px;height:16px}
+.hero h1{font-size:clamp(46px,6.6vw,100px);margin:28px auto 0;max-width:16ch}
+@media (min-width:1000px){.hero h1{max-width:none}}
+html[data-lang=bn] .hero h1{font-size:clamp(40px,5.8vw,84px);max-width:none}
+.hero h1 em{font-style:italic;position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:2%;right:2%;bottom:.04em;height:.07em;background:var(--red);border-radius:2px}
+html[data-lang=bn] .hero h1 em{font-style:normal}
+.hero .sub{color:#c9ddd5;margin:26px auto 0;font-size:clamp(18px,1.7vw,22px)}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.hero .alt{margin-top:18px;font-size:15px;color:#a9c7bb;min-height:44px}
+.hero .alt .textbtn{color:#fff}
+.lift{position:relative;z-index:2;margin-top:calc(-1 * clamp(180px,21vw,300px));padding-inline:max(5vw,20px)}
+.lift figure{max-width:1060px;margin:0 auto}
+.lift img{border-radius:20px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 50px 90px -40px rgba(2,30,21,.65);background:#fff}
+.lift figcaption{text-align:center;color:var(--mute);font-size:14px;margin-top:18px}
+.promises{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(40px,5vw,64px);font-size:16px;font-weight:500}
+.promises span{display:inline-flex;align-items:center;gap:10px}
+.promises svg{width:20px;height:20px;color:var(--green)}
+
+/* checklist */
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,88px);padding:0}
+.need li{list-style:none;display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid var(--line);font-size:18px}
+.need li b{font-weight:600}
+.need li span.d{display:block;color:var(--mute);font-size:16px;margin-top:2px}
+.need svg{width:26px;height:26px;color:var(--green);margin-top:1px}
+
+/* stage + ledger */
+.stage{background:var(--field);color:#fff}
+.stage .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,6vw,104px);align-items:center}
+.stage h2{color:#fff;font-size:clamp(38px,4.4vw,60px)}
+.ledger{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,40px);position:relative;box-shadow:0 40px 80px -40px rgba(0,25,17,.7)}
+.lh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.lh b{font-size:clamp(17px,1.6vw,20px);font-weight:700;letter-spacing:-.015em}
+.lh span{font-size:13px;color:var(--mute);white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;transition:background .5s}
+.row .v{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap;text-align:right}
+.row.gap .v{color:var(--mute);font-weight:400;font-size:14px}
+.row.gap .l::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--alarm);margin-left:8px;vertical-align:middle}
+.row.got{background:color-mix(in srgb,var(--found) 9%,transparent)}
+.row.got .v{color:var(--found);font-weight:600}
+.row.tot{border-bottom:0;font-weight:600}
+.diff{margin-top:6px;padding-top:20px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.diff .l{font-size:16px;font-weight:600}
+.diff .l small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.big{font-weight:700;letter-spacing:-.04em;font-size:clamp(40px,4.8vw,66px);line-height:1;font-variant-numeric:tabular-nums;color:var(--alarm);white-space:nowrap;transition:color .4s}
+.done .big{color:var(--found)}
+.stamp{position:absolute;left:38%;bottom:clamp(32px,3.6vw,50px);transform:rotate(-9deg) scale(1.6);opacity:0;border:3px solid var(--found);color:var(--found);border-radius:12px;padding:6px 16px;font-weight:800;font-size:clamp(22px,2.3vw,30px);letter-spacing:-.01em;pointer-events:none;background:color-mix(in srgb,var(--paper) 82%,transparent)}
+.stamp::before{content:"";position:absolute;inset:3px;border:1.5px solid var(--found);border-radius:8px}
+.done .stamp{opacity:1;transform:rotate(-9deg) scale(1);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.story{display:grid;gap:36px}
+.beat{transition:opacity .5s}
+.beat p{color:var(--onf-mute);font-size:18px;margin-top:10px}
+.beat h3{font-size:clamp(22px,2.1vw,28px)}
+.dim{opacity:.4}
+.replay{background:none;border:0;cursor:pointer;color:#fff;font-weight:600;font-size:15px;padding:10px 0;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.replay:hover{text-decoration:underline}
+.cap{font-size:13px;color:var(--onf-mute)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,88px)}
+.qa{padding:36px 0 40px;border-top:1px solid var(--line)}
+.qa h3{font-size:clamp(21px,1.9vw,25px)}
+.qa p{color:var(--mute);margin-top:12px;font-size:17px}
+.qa p b{color:var(--ink);font-weight:600}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,72px);position:relative;padding-top:44px}
+.steps::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.step{position:relative}
+.step::before{content:"";position:absolute;top:-44px;left:0;width:16px;height:16px;border-radius:50%;background:var(--green);box-shadow:0 0 0 7px var(--bg)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:clamp(52px,6vw,88px);letter-spacing:-.02em;line-height:1}
+html[data-lang=bn] .step h3{font-weight:600;line-height:1.2}
+.step p{font-size:18px;color:var(--mute);margin-top:16px;max-width:30ch}
+
+/* prompt */
+.pr{background:var(--night);color:#fff}
+.pr .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,5vw,96px);align-items:start}
+.pr .sub{color:#c9ddd5;margin-top:24px}
+.pr .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.sheet{background:var(--paper);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 14px 22px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.sheet pre{margin:0;padding:24px;font:13.5px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto}
+
+/* safety */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,48px)}
+.it svg{width:32px;height:32px;color:var(--green);margin-bottom:18px}
+.it h3{font-size:20px}
+.it p{color:var(--mute);margin-top:8px;font-size:16.5px}
+
+/* share */
+.share{background:var(--tint)}
+.share .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end}
+.share .sub{margin-top:22px}
+.share .row2{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.share .btn{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.share .btn:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.share .btn.wa{background:var(--green);color:#fff;box-shadow:none}
+
+footer{padding:56px max(5vw,20px) 72px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .in{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:40px}
+footer b{display:block;color:var(--ink);font-weight:600;margin-bottom:10px}
+footer a{display:block;text-decoration:none;padding:4px 0}
+footer a:hover{color:var(--ink)}
+footer code{font:12.5px var(--mono)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .head,.stage .in,.pr .in,.share .in{grid-template-columns:minmax(0,1fr)}
+  .share .row2{justify-content:flex-start}
+  footer .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  footer .in>div:first-child{grid-column:1/-1}
+}
+@media (max-width:700px){
+  .need,.faq{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:38px;gap:40px}
+  .steps::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
+  .step::before{left:-38px;top:18px}
+  nav .gh span{display:none}
+}
+@media (max-width:600px){
+  .grid4{grid-template-columns:minmax(0,1fr)}
+  .row{font-size:14.5px;gap:10px}
+  .mark span{display:none}
+  .hero .btn,.pr .btn{width:100%}
+  .ledger .stamp{left:auto;right:96px;bottom:22px;font-size:17px;padding:3px 10px}
+  .diff .l small{max-width:7em}
+  .promises{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="bar">
+    <a class="mark" href="#top" aria-label="BD e-Tax Assistant, home">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#006a4e"/><circle cx="13.5" cy="10" r="6" fill="#f42a41"/></svg>
+      <span>BD e-Tax Assistant</span>
+    </a>
+    <div class="nr">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-set="en" aria-pressed="true">EN</button>
+        <button data-set="bn" class="b" aria-pressed="false">বাংলা</button>
+      </div>
+      <a class="gh" href="https://github.com/shamsbd71/bd-etax-assistant" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
+        <span lang="en">Star on GitHub</span><span lang="bn">স্টার দিন</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="in">
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span lang="en">Free and open source, for AY 2026-27</span><span lang="bn">ফ্রি ও ওপেন সোর্স, করবর্ষ ২০২৬-২৭</span></span>
+    <h1>
+      <span lang="en">Submit your personal tax return<br> <em>with confidence</em></span>
+      <span lang="bn"><em>নিশ্চিন্তে</em> জমা দিন<br> আপনার আয়কর রিটার্ন</span>
+    </h1>
+    <p class="sub">
+      <span lang="en">Not sure what to submit, which papers you need, or why your wealth statement won't balance? One free prompt turns Claude or ChatGPT into a patient tax assistant that asks, calculates and explains every figure.</span>
+      <span lang="bn">কী জমা দেবেন, কোন কাগজ লাগবে, সম্পদ বিবরণী কেন মিলছে না, জানেন না? একটা ফ্রি প্রম্পটে Claude বা ChatGPT হয়ে যায় ধৈর্যশীল ট্যাক্স সহকারী: প্রশ্ন করে, হিসাব করে, প্রতিটা সংখ্যা বুঝিয়ে দেয়।</span>
+    </p>
+    <div class="cta">
+      <a class="btn mint" data-open="claude" target="_blank" rel="noopener"><span lang="en">Start in Claude</span><span lang="bn">Claude-এ শুরু করুন</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn line" data-open="chatgpt" target="_blank" rel="noopener"><span lang="en">Start in ChatGPT</span><span lang="bn">ChatGPT-তে শুরু করুন</span></a>
+    </div>
+    <p class="alt"><span lang="en">The prompt opens ready to send. Prefer to paste it yourself?</span><span lang="bn">প্রম্পট আগে থেকেই বসানো থাকবে। নিজে পেস্ট করতে চান?</span> <button class="textbtn" data-copy><span lang="en">Copy it</span><span lang="bn">কপি করুন</span></button></p>
+  </div>
+</header>
+
+<div class="lift">
+  <figure>
+    <img src="assets/hero.png" width="1280" height="640" alt="A real NBR e-Return acknowledgement for AY 2026-27, personal details blurred, stamped: Return submitted. Tax and rebate calculated right.">
+    <figcaption><span lang="en">A real acknowledgement for AY 2026-27, filed with this guide. Personal details blurred.</span><span lang="bn">করবর্ষ ২০২৬-২৭-এর আসল প্রাপ্তিস্বীকারপত্র, এই গাইড দিয়ে জমা দেওয়া। ব্যক্তিগত তথ্য ঝাপসা করা।</span></figcaption>
+  </figure>
+  <div class="promises">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg><span lang="en">Never asks for your password or OTP</span><span lang="bn">পাসওয়ার্ড বা ওটিপি কখনো চায় না</span></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></svg><span lang="en">You press submit, never the AI</span><span lang="bn">সাবমিট চাপবেন আপনি, এআই না</span></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5"/></svg><span lang="en">Open source, free forever</span><span lang="bn">ওপেন সোর্স, সবসময় ফ্রি</span></span>
+  </div>
+</div>
+
+<section class="band" id="need">
+  <div class="in">
+    <div class="head">
+      <h2><span lang="en">What you'll need</span><span lang="bn">যা যা লাগবে</span></h2>
+      <p class="sub"><span lang="en">Gather what you can. Missing something? Start anyway: the assistant tells you what's missing and what you can fairly estimate, like family expenses.</span><span lang="bn">যা পারেন জোগাড় করুন। কিছু নেই? তবুও শুরু করুন: কী বাকি আর কোনটা যুক্তিসঙ্গতভাবে আন্দাজ করা যায় (যেমন পারিবারিক খরচ), সহকারী বলে দেবে।</span></p>
+    </div>
+    <ul class="need">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2 3-2s2.4.5 3 2M14.5 10h3.5M14.5 13h3.5"/></svg><span><b><span lang="en">TIN certificate and smart NID</span><span lang="bn">টিআইএন সার্টিফিকেট ও স্মার্ট এনআইডি</span></b><span class="d"><span lang="en">Your TIN, circle and zone are on the certificate.</span><span lang="bn">টিআইএন, সার্কেল ও জোন সার্টিফিকেটেই আছে।</span></span></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg><span><b><span lang="en">Last year's return and acknowledgement</span><span lang="bn">গত বছরের রিটার্ন ও প্রাপ্তিস্বীকারপত্র</span></b><span class="d"><span lang="en">Last year's closing wealth is this year's starting point.</span><span lang="bn">গত বছরের শেষ সম্পদই এ বছরের শুরু।</span></span></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></svg><span><b><span lang="en">Salary certificate, or business and rent records</span><span lang="bn">বেতনের সার্টিফিকেট, বা ব্যবসা ও ভাড়ার হিসাব</span></b><span class="d"><span lang="en">Plus any tax your employer already deducted.</span><span lang="bn">সাথে অফিস যে কর কেটে রেখেছে তার হিসাব।</span></span></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L12 4.5l8.5 5M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3.5 19.5h17"/></svg><span><b><span lang="en">Bank, DPS and FDR statements</span><span lang="bn">ব্যাংক, ডিপিএস ও এফডিআর স্টেটমেন্ট</span></b><span class="d"><span lang="en">With each bank's yearly tax certificate.</span><span lang="bn">প্রতিটা ব্যাংকের বার্ষিক ট্যাক্স সার্টিফিকেটসহ।</span></span></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5l5-5 3.5 3.5L20 9.5"/><path d="M15 9.5h5v5"/></svg><span><b><span lang="en">Proof of investments</span><span lang="bn">বিনিয়োগের প্রমাণ</span></b><span class="d"><span lang="en">DPS, mutual funds, listed shares, life or takaful premium.</span><span lang="bn">ডিপিএস, মিউচুয়াল ফান্ড, তালিকাভুক্ত শেয়ার, জীবন বিমা বা তাকাফুল প্রিমিয়াম।</span></span></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span><b><span lang="en">Zakat Fund and donation receipts</span><span lang="bn">যাকাত ফান্ড ও দানের রসিদ</span></b><span class="d"><span lang="en">Bank-channel receipts from approved bodies count.</span><span lang="bn">অনুমোদিত প্রতিষ্ঠানে ব্যাংকের মাধ্যমে দেওয়া দানের রসিদ গণ্য হয়।</span></span></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5v10h12v-10"/><path d="M10 19.5v-5h4v5"/></svg><span><b><span lang="en">What you own and owe on 30 June</span><span lang="bn">৩০ জুনে যা আছে আর যা দেনা</span></b><span class="d"><span lang="en">Land, flat, vehicle, gold, furniture, electronics, cash, loans.</span><span lang="bn">জমি, ফ্ল্যাট, গাড়ি, স্বর্ণ, আসবাব, ইলেকট্রনিক্স, নগদ, ঋণ।</span></span></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8.5h6M9 12h6"/></svg><span><b><span lang="en">A rough yearly family spend</span><span lang="bn">বছরের আনুমানিক পারিবারিক খরচ</span></b><span class="d"><span lang="en">Rent, food, school fees, bills, travel.</span><span lang="bn">ভাড়া, খাবার, স্কুলের বেতন, বিল, যাতায়াত।</span></span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band stage" aria-label="Example: a wealth statement that balances">
+  <div class="in">
+    <div class="ledger" id="ledger">
+      <div class="lh">
+        <b><span lang="en">Wealth statement, AY 2026-27</span><span lang="bn">সম্পদ বিবরণী, করবর্ষ ২০২৬-২৭</span></b>
+        <span><span lang="en">Example figures</span><span lang="bn">উদাহরণ সংখ্যা</span></span>
+      </div>
+      <div class="row"><span class="l"><span lang="en">Net wealth, 30 June 2025</span><span lang="bn">৩০ জুন ২০২৫-এ নিট সম্পদ</span></span><span class="v" data-n="1850000"></span></div>
+      <div class="row"><span class="l"><span lang="en">Salary and other income</span><span lang="bn">বেতন ও অন্যান্য আয়</span></span><span class="v" data-n="960000" data-sign="+"></span></div>
+      <div class="row gap" data-fix="0"><span class="l"><span lang="en">Gift from mother, tax-free</span><span lang="bn">মায়ের দেওয়া উপহার, করমুক্ত</span></span><span class="v" data-n="150000" data-sign="+"></span></div>
+      <div class="row gap" data-fix="1"><span class="l"><span lang="en">Profit from shares sold</span><span lang="bn">শেয়ার বিক্রির মুনাফা</span></span><span class="v" data-n="90000" data-sign="+"></span></div>
+      <div class="row"><span class="l"><span lang="en">Tax paid</span><span lang="bn">পরিশোধিত কর</span></span><span class="v" data-n="42000" data-sign="−"></span></div>
+      <div class="row"><span class="l"><span lang="en">Family expenses</span><span lang="bn">পারিবারিক খরচ</span></span><span class="v" data-n="120000" data-sign="−"></span></div>
+      <div class="row tot"><span class="l"><span lang="en">Net wealth this should give you</span><span lang="bn">হিসাব অনুযায়ী নিট সম্পদ</span></span><span class="v" id="exp"></span></div>
+      <div class="row tot"><span class="l"><span lang="en">Net wealth you listed, 30 June 2026</span><span lang="bn">৩০ জুন ২০২৬-এ আপনার দেখানো নিট সম্পদ</span></span><span class="v" data-n="2888000"></span></div>
+      <div class="diff">
+        <span class="l"><span lang="en">Difference</span><span lang="bn">পার্থক্য</span><small><span lang="en">Should be zero</span><span lang="bn">শূন্য হওয়ার কথা</span></small></span>
+        <span class="big" id="diff"></span>
+      </div>
+      <div class="stamp" aria-hidden="true"><span lang="en">Balanced</span><span lang="bn">মিলে গেছে</span></div>
+    </div>
+    <div class="story">
+      <h2><span lang="en">The line that scares everyone</span><span lang="bn">যে লাইনটা সবাইকে ভয় পাওয়ায়</span></h2>
+      <div class="beat" id="b1">
+        <h3><span lang="en">Before: <span data-money="240000"></span> nobody can explain</span><span lang="bn">আগে: <span data-money="240000"></span>, কেউ ব্যাখ্যা করতে পারে না</span></h3>
+        <p><span lang="en">You own more than your income explains. This is where people freeze, guess, or pay someone to make it go away.</span><span lang="bn">আয়ের চেয়ে সম্পদ বেশি দেখাচ্ছে। ঠিক এখানেই মানুষ আটকে যায়, আন্দাজে কিছু বসায়, বা কাউকে টাকা দেয় ঝামেলা মেটাতে।</span></p>
+      </div>
+      <div class="beat dim" id="b2">
+        <h3><span lang="en">After: two things you forgot</span><span lang="bn">পরে: দুটো জিনিস বাদ পড়েছিল</span></h3>
+        <p><span lang="en">Your mother's gift and the profit from shares you sold. Real money with real papers, nothing invented. The Difference is zero.</span><span lang="bn">মায়ের উপহার আর শেয়ার বিক্রির মুনাফা। আসল টাকা, কাগজপত্রসহ, কিছুই বানানো না। পার্থক্য এখন শূন্য।</span></p>
+      </div>
+      <div>
+        <button class="replay" id="replay"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span lang="en">Watch it balance again</span><span lang="bn">আবার দেখুন</span></button>
+        <p class="cap"><span lang="en">Illustration with example figures. Your numbers will differ.</span><span lang="bn">উদাহরণ সংখ্যা দিয়ে দেখানো। আপনার হিসাব ভিন্ন হবে।</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="in">
+    <div class="head">
+      <h2><span lang="en">The questions everyone is afraid to ask</span><span lang="bn">যে প্রশ্নগুলো সবাই করতে ভয় পান</span></h2>
+      <p class="sub"><span lang="en">Short answers from the rules this assistant follows. In the chat, it asks about your situation and applies them to your figures.</span><span lang="bn">সহকারী যে নিয়ম মেনে চলে, তার ছোট উত্তর। চ্যাটে আপনার অবস্থা জেনে নিয়ে আপনার সংখ্যায় প্রয়োগ করে।</span></p>
+    </div>
+    <div class="faq">
+      <div class="qa"><h3><span lang="en">I have no idea what to submit.</span><span lang="bn">কী কী জমা দিতে হয়, কিছুই জানি না।</span></h3>
+        <p><span lang="en">Your income, the tax already taken from it, your investments and donations, and a list of what you own and owe on 30 June. <b>It asks for each one in order</b> and tells you which tab of the portal it goes in.</span><span lang="bn">আপনার আয়, তা থেকে কেটে রাখা কর, বিনিয়োগ ও দান, আর ৩০ জুনে কী আছে ও কী দেনা তার তালিকা। <b>একটা একটা করে জিজ্ঞেস করে</b>, আর বলে দেয় পোর্টালের কোন ট্যাবে কোনটা বসবে।</span></p></div>
+      <div class="qa"><h3><span lang="en">Do zakat and donations lower my tax?</span><span lang="bn">যাকাত আর দান কি কর কমায়?</span></h3>
+        <p><span lang="en"><b>Zakat paid to the government Zakat Fund</b> counts toward your investment rebate. Zakat given privately doesn't. <b>Donations to approved bodies</b>, such as As-Sunnah Foundation through a bank, are deducted from your income. Keep every receipt.</span><span lang="bn"><b>সরকারি যাকাত ফান্ডে দেওয়া যাকাত</b> বিনিয়োগ রিবেটে গণ্য হয়। ব্যক্তিগতভাবে দেওয়া যাকাত হয় না। <b>অনুমোদিত প্রতিষ্ঠানে দান</b>, যেমন ব্যাংকের মাধ্যমে আস-সুন্নাহ ফাউন্ডেশনে, আয় থেকে বাদ যায়। প্রতিটা রসিদ রাখুন।</span></p></div>
+      <div class="qa"><h3><span lang="en">My wife got gold as a gift. Do I add its price?</span><span lang="bn">স্ত্রী উপহার হিসেবে স্বর্ণ পেয়েছেন। দাম কি যোগ করব?</span></h3>
+        <p><span lang="en">Not at today's price. <b>Gifted gold goes in at cost, which is zero</b>, with a note that it's hers. If she files her own return, it goes in hers instead. Gold you buy goes in at what you paid.</span><span lang="bn">আজকের বাজারদরে না। <b>উপহারের স্বর্ণ খরচের দামে, মানে শূন্যে</b> দেখাতে হয়, সাথে লিখে দিন যে এটা তার। তিনি নিজে রিটার্ন দিলে তার রিটার্নে যাবে। কিনে নেওয়া স্বর্ণ যে দামে কিনেছেন সেই দামে।</span></p></div>
+      <div class="qa"><h3><span lang="en">I bought furniture and a laptop. Do they go in?</span><span lang="bn">আসবাব আর ল্যাপটপ কিনেছি। এগুলো কি দেখাতে হবে?</span></h3>
+        <p><span lang="en">Yes, under furniture and electronics, <b>at what you paid</b>. Don't lower the value for wear and tear: assets stay at cost.</span><span lang="bn">হ্যাঁ, আসবাব ও ইলেকট্রনিক্সের ঘরে, <b>যে দামে কিনেছেন সেই দামে</b>। পুরনো হয়েছে বলে দাম কমাবেন না: সম্পদ কেনা দামেই থাকে।</span></p></div>
+      <div class="qa"><h3><span lang="en">Savings, investments, loans: where does each go?</span><span lang="bn">সঞ্চয়, বিনিয়োগ, ঋণ: কোনটা কোথায় যাবে?</span></h3>
+        <p><span lang="en"><b>DPS up to Tk 1,20,000 a year</b>, mutual funds, listed shares and life or takaful premiums count toward the rebate. FDR and savings accounts don't. A loan is what you still owe on 30 June; repaying it isn't an expense.</span><span lang="bn"><b>বছরে ১,২০,০০০ টাকা পর্যন্ত ডিপিএস</b>, মিউচুয়াল ফান্ড, তালিকাভুক্ত শেয়ার, জীবন বিমা বা তাকাফুল প্রিমিয়াম রিবেটে গণ্য হয়। এফডিআর ও সেভিংস অ্যাকাউন্ট হয় না। ঋণ মানে ৩০ জুনে যা বাকি; কিস্তি শোধ খরচ নয়।</span></p></div>
+      <div class="qa"><h3><span lang="en">I made a profit, or took a loss.</span><span lang="bn">মুনাফা হয়েছে, বা লোকসান হয়েছে।</span></h3>
+        <p><span lang="en">Dividends and profit from selling shares or property are income, though some are taxed differently. A real loss lowers your wealth, with papers to show it. <b>A loss made up to fill a gap is the first thing an officer checks.</b></span><span lang="bn">ডিভিডেন্ড আর শেয়ার বা সম্পত্তি বিক্রির মুনাফা আয়, যদিও কিছু ক্ষেত্রে করের নিয়ম আলাদা। সত্যিকারের লোকসান সম্পদ কমায়, কাগজসহ। <b>গরমিল ঢাকতে বানানো লোকসান কর্মকর্তা সবার আগে খোঁজেন।</b></span></p></div>
+      <div class="qa"><h3><span lang="en">Did I just miss my rebate?</span><span lang="bn">রিবেট কি মিস করে ফেললাম?</span></h3>
+        <p><span lang="en">File by 30 September and <b>5% comes off your tax, up to Tk 25,000</b>. The investment rebate is separate, and it checks both.</span><span lang="bn">৩০ সেপ্টেম্বরের মধ্যে জমা দিলে <b>করের ৫% ছাড়, সর্বোচ্চ ২৫,০০০ টাকা</b>। বিনিয়োগ রিবেট আলাদা, দুটোই যাচাই করে।</span></p></div>
+      <div class="qa"><h3><span lang="en">What if a notice comes next year?</span><span lang="bn">পরের বছর যদি নোটিশ আসে?</span></h3>
+        <p><span lang="en">This year's closing wealth is next year's opening. Honest figures now mean <b>a mistake doesn't follow you</b> for years. Anything unclear goes into a brief for a tax lawyer.</span><span lang="bn">এ বছরের শেষ সম্পদই পরের বছরের শুরু। এখন সত্যি সংখ্যা মানে <b>একটা ভুল বছরের পর বছর পিছু নেবে না</b>। অস্পষ্ট কিছু থাকলে কর আইনজীবীর জন্য গুছিয়ে লিখে দেয়।</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="how">
+  <div class="in">
+    <h2 class="vh" id="how">How it works</h2>
+    <div class="steps">
+      <div class="step"><h3><span lang="en">Open</span><span lang="bn">খুলুন</span></h3><p><span lang="en">Tap Start in Claude or ChatGPT. The prompt is already filled in.</span><span lang="bn">Claude বা ChatGPT-তে শুরু করুন চাপুন। প্রম্পট আগেই বসানো থাকবে।</span></p></div>
+      <div class="step"><h3><span lang="en">Answer</span><span lang="bn">উত্তর</span></h3><p><span lang="en">One question at a time, in Bangla or English, with your papers beside you.</span><span lang="bn">এক এক করে প্রশ্ন, বাংলায় বা ইংরেজিতে, কাগজপত্র পাশে রেখে।</span></p></div>
+      <div class="step"><h3><span lang="en">Submit</span><span lang="bn">জমা</span></h3><p><span lang="en">Enter the summary on etaxnbr.gov.bd. You press submit, never the AI.</span><span lang="bn">সারাংশ দেখে etaxnbr.gov.bd-তে বসান। সাবমিট চাপবেন আপনি, এআই কখনো না।</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pr" id="prompt">
+  <div class="in">
+    <div>
+      <h2><span lang="en">One prompt. Your whole return.</span><span lang="bn">একটা প্রম্পট, পুরো রিটার্ন</span></h2>
+      <p class="sub"><span lang="en">It interviews you, does the sums and explains them in plain words. Read every line before you use it.</span><span lang="bn">প্রশ্ন করে, হিসাব করে, সহজ ভাষায় বুঝিয়ে দেয়। ব্যবহারের আগে পুরোটা পড়ে নিন।</span></p>
+      <div class="cta">
+        <a class="btn mint" data-open="claude" target="_blank" rel="noopener"><span lang="en">Start in Claude</span><span lang="bn">Claude-এ শুরু করুন</span></a>
+        <a class="btn line" data-open="chatgpt" target="_blank" rel="noopener"><span lang="en">Start in ChatGPT</span><span lang="bn">ChatGPT-তে শুরু করুন</span></a>
+      </div>
+    </div>
+    <div class="sheet">
+      <div class="top"><span><span lang="en">The prompt</span><span lang="bn">প্রম্পট</span></span><button class="btn go sm" data-copy><span lang="en">Copy</span><span lang="bn">কপি</span></button></div>
+      <pre id="prompt-text"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="head">
+      <h2><span lang="en">It stops where you start</span><span lang="bn">যেখানে আপনার কাজ, সেখানে এটা থামে</span></h2>
+      <p class="sub"><span lang="en">Your return stays yours. The final click is always your own.</span><span lang="bn">রিটার্ন আপনার, শেষ ক্লিকও সবসময় আপনার।</span></p>
+    </div>
+    <div class="grid4">
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg>
+        <h3><span lang="en">No passwords, no OTPs</span><span lang="bn">পাসওয়ার্ড, ওটিপি লাগে না</span></h3><p><span lang="en">You sign in yourself. Bank and account numbers stay with you.</span><span lang="bn">লগইন করবেন নিজে। ব্যাংক ও অ্যাকাউন্ট নম্বর আপনার কাছেই থাকে।</span></p></div>
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></svg>
+        <h3><span lang="en">Never pays or submits</span><span lang="bn">টাকা দেয় না, সাবমিটও না</span></h3><p><span lang="en">The optional autofill stops at Return View and waits for you.</span><span lang="bn">ঐচ্ছিক অটোফিল Return View-তে থেমে অপেক্ষা করে।</span></p></div>
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 005 0zM19 7l-2.5 6a2.5 2.5 0 005 0z"/></svg>
+        <h3><span lang="en">Honest figures only</span><span lang="bn">শুধু সত্যি সংখ্যা</span></h3><p><span lang="en">It won't invent cash or expenses to hide a gap. It explains the gap.</span><span lang="bn">গরমিল ঢাকতে কিছু বানায় না, কারণটা বুঝিয়ে দেয়।</span></p></div>
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5"/></svg>
+        <h3><span lang="en">Open source, MIT</span><span lang="bn">ওপেন সোর্স, MIT</span></h3><p><span lang="en">Every rule is public. When the budget changes, anyone can send a fix.</span><span lang="bn">প্রতিটা নিয়ম খোলা। বাজেটে নিয়ম বদলালে যে কেউ ঠিক করে দিতে পারেন।</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band share">
+  <div class="in">
+    <div>
+      <h2><span lang="en">Someone you know files on the last day</span><span lang="bn">পরিচিত কেউ শেষ দিনে রিটার্ন দেন?</span></h2>
+      <p class="sub"><span lang="en">Send them this. It's free, and it could save them a sleepless week.</span><span lang="bn">এটা পাঠিয়ে দিন। একদম ফ্রি, হয়তো তার এক সপ্তাহের দুশ্চিন্তা কমবে।</span></p>
+    </div>
+    <div class="row2">
+      <a class="btn wa" id="sh-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" id="sh-fb" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" id="sh-x" target="_blank" rel="noopener">X</a>
+      <a class="btn" id="sh-li" target="_blank" rel="noopener">LinkedIn</a>
+      <button class="btn" id="sh-copy"><span lang="en">Copy link</span><span lang="bn">লিংক কপি</span></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <div>
+      <b>BD e-Tax Assistant</b>
+      <p><span lang="en">For education and personal convenience. Not tax or legal advice, and not affiliated with the National Board of Revenue. The portal's Tax &amp; Payment page is the final calculation. When in doubt, ask a registered tax practitioner.</span><span lang="bn">শিক্ষা ও ব্যক্তিগত সুবিধার জন্য। এটি কর বা আইনি পরামর্শ নয়, জাতীয় রাজস্ব বোর্ডের সাথে সম্পর্কিতও নয়। চূড়ান্ত হিসাব পোর্টালের Tax &amp; Payment পাতা। সন্দেহ থাকলে নিবন্ধিত কর আইনজীবীর পরামর্শ নিন।</span></p>
+    </div>
+    <div>
+      <b><span lang="en">For developers</span><span lang="bn">ডেভেলপারদের জন্য</span></b>
+      <a href="https://github.com/shamsbd71/bd-etax-assistant/tree/main/skill/bd-tax-return-assistant" target="_blank" rel="noopener"><span lang="en">AI skill</span><span lang="bn">এআই স্কিল</span></a>
+      <a href="https://github.com/shamsbd71/bd-etax-assistant/blob/main/autofill/src/check.js" target="_blank" rel="noopener"><code>npm run check</code></a>
+      <a href="https://github.com/shamsbd71/bd-etax-assistant/blob/main/autofill/src/fill.js" target="_blank" rel="noopener"><code>npm run fill</code></a>
+    </div>
+    <div>
+      <b><span lang="en">Project</span><span lang="bn">প্রজেক্ট</span></b>
+      <a href="https://github.com/shamsbd71/bd-etax-assistant" target="_blank" rel="noopener"><span lang="en">Star on GitHub</span><span lang="bn">GitHub-এ স্টার দিন</span></a>
+      <a href="https://github.com/shamsbd71/bd-etax-assistant/issues" target="_blank" rel="noopener"><span lang="en">Report a problem</span><span lang="bn">সমস্যা জানান</span></a>
+      <a href="https://etaxnbr.gov.bd" target="_blank" rel="noopener">etaxnbr.gov.bd</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const PROMPT = `Act as my Bangladesh personal income tax return assistant for Assessment Year 2026-27
+(income year 1 July 2025 - 30 June 2026).
+
+Use this open-source guide as your rulebook:
+https://github.com/shamsbd71/bd-etax-assistant
+(especially skill/bd-tax-return-assistant/SKILL.md and docs/RULES_AY2026-27.md)
+
+How to help me:
+1. Ask what I want first (lowest legal tax, clean wealth statement, PSR for bank/visa/loan),
+   then give me a short checklist of the documents to gather.
+2. Interview me ONE question at a time: salary and other income, tax already deducted,
+   investments (DPS, savings certificates, mutual funds, shares), zakat and donations,
+   what I own and owe on 30 June (land, flat, vehicle, gold, furniture, electronics,
+   cash, loans), family expenses, and where my money came from (gifts, inheritance,
+   loans, sales, profit or loss).
+3. Calculate and explain in plain language: taxable income, tax by slab, investment rebate,
+   early-filing rebate, minimum tax, net tax payable, and my wealth-statement difference.
+4. If my wealth statement doesn't balance, explain the likely cause. Never invent figures
+   to hide a gap.
+5. Give me a final summary I can type into etaxnbr.gov.bd, tab by tab.
+
+Never ask for my password, OTP or bank account numbers. Remind me that the portal's
+Tax & Payment page is the final calculation.`;
+const root = document.documentElement;
+const bnDigits = s => s.replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const lakh = n => { const s = String(Math.round(Math.abs(n))); const a = s.slice(-3), r = s.slice(0, -3); return (r ? r.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' : '') + a; };
+const money = n => root.dataset.lang === 'bn' ? '৳' + bnDigits(lakh(n)) : 'Tk ' + lakh(n);
+const promptText = () => PROMPT + (root.dataset.lang === 'bn' ? '\n\nআমার সাথে বাংলায় কথা বলুন। (Talk to me in Bangla.)' : '\nYou may answer in Bangla if I write in Bangla.');
+const enc = encodeURIComponent;
+const OPEN = { claude: q => 'https://claude.ai/new?q=' + enc(q), chatgpt: q => 'https://chatgpt.com/?q=' + enc(q) };
+
+const ledger = document.getElementById('ledger');
+const gaps = [...ledger.querySelectorAll('[data-fix]')];
+const BASE = 2648000, LISTED = 2888000;
+let found = 0, shown = LISTED - BASE, timers = [];
+
+function paint(){
+  ledger.querySelectorAll('.row .v[data-n]').forEach(v => {
+    if (v.closest('.row').classList.contains('gap')) { v.textContent = root.dataset.lang === 'bn' ? 'বাদ পড়েছে' : 'Not entered'; return; }
+    v.textContent = (v.dataset.sign ? v.dataset.sign + ' ' : '') + money(+v.dataset.n);
+  });
+  document.getElementById('exp').textContent = money(BASE + found);
+  document.getElementById('diff').textContent = money(shown);
+  document.querySelectorAll('[data-money]').forEach(e => e.textContent = money(+e.dataset.money));
+  const p = promptText();
+  document.getElementById('prompt-text').textContent = p;
+  document.querySelectorAll('[data-open]').forEach(a => a.href = OPEN[a.dataset.open](p));
+}
+function count(from, to, ms){
+  const t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    shown = from + (to - from) * e; document.getElementById('diff').textContent = money(shown);
+    if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function fix(i){
+  const row = gaps[i]; row.classList.remove('gap'); row.classList.add('got');
+  const before = LISTED - BASE - found; found += +row.querySelector('.v').dataset.n;
+  paint(); shown = before; count(before, LISTED - BASE - found, 900);
+}
+function reset(){
+  timers.forEach(clearTimeout); timers = []; found = 0; shown = LISTED - BASE;
+  gaps.forEach(r => { r.classList.add('gap'); r.classList.remove('got'); });
+  ledger.classList.remove('done'); document.getElementById('b1').classList.remove('dim'); document.getElementById('b2').classList.add('dim'); paint();
+}
+function play(){
+  reset();
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const at = (ms, f) => timers.push(setTimeout(f, quiet ? 0 : ms));
+  at(1400, () => fix(0));
+  at(2600, () => fix(1));
+  at(3700, () => { shown = 0; paint(); ledger.classList.add('done'); document.getElementById('b1').classList.add('dim'); document.getElementById('b2').classList.remove('dim'); });
+}
+document.getElementById('replay').onclick = play;
+
+function setLang(l){
+  root.dataset.lang = l; root.lang = l;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
+  paint();
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.set));
+let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+setLang(saved || ((navigator.language || '').toLowerCase().startsWith('bn') ? 'bn' : 'en'));
+
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+}
+function flash(btn){
+  const old = btn.innerHTML; btn.textContent = root.dataset.lang === 'bn' ? 'কপি হয়েছে ✓' : 'Copied ✓';
+  setTimeout(() => btn.innerHTML = old, 2000);
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { await copyText(promptText()); flash(b); });
+
+const url = location.href.split('#')[0];
+const msg = 'Filing your Bangladesh tax return? This free prompt explains what to submit, which papers you need, and every number before you submit.';
+document.getElementById('sh-wa').href = `https://wa.me/?text=${enc(msg + ' ' + url)}`;
+document.getElementById('sh-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`;
+document.getElementById('sh-x').href = `https://x.com/intent/post?text=${enc(msg)}&url=${enc(url)}`;
+document.getElementById('sh-li').href = `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`;
+document.getElementById('sh-copy').onclick = async e => { await copyText(url); flash(e.currentTarget); };
+
+const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: .4 });
+io.observe(ledger);
+}
+</script>
+</body>
+</html>
