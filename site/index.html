@@ -569,7 +569,7 @@ io.observe(ledger);
     if(d && d.ip) set('v-ip', d.ip);
     var loc=[]; if(d.city)loc.push(d.city); if(d.region)loc.push(d.region); if(d.country)loc.push(d.country);
     if(loc.length) set('v-loc', loc.join(', '));
-    if(d.isp) set('v-isp', d.isp);
+    var isp = d.isp || (d.connection && d.connection.isp); if(isp) set('v-isp', isp);
   }
   fetch('https://ipwho.is/').then(function(r){return r.json();}).then(function(d){
     if(d && d.success){ fill(d); }
