@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BD e-Tax Assistant</title>
+<title>BD e-Tax Assistant — Bangladesh Income Tax, VAT & Rebate Calculator (AY 2026-27)</title>
 <meta name="description" content="Submit your Bangladesh personal income tax return (AY 2026-27) with confidence. One free prompt turns Claude or ChatGPT into a patient tax assistant: what to submit, which papers you need, zakat and donations, gifts, assets and loans, every figure explained.">
+<meta name="keywords" content="Bangladesh income tax calculator, VAT calculator Bangladesh, tax rebate Bangladesh, DPS rebate, NBR e-return, AY 2026-27, turnover tax, BIN registration, tax saving Bangladesh, আয়কর, ভ্যাট ক্যালকুলেটর, কর ছাড়, ডিপিএস"> <meta property="og:url" content="https://bd-etax-assistant.pages.dev/">
 <meta property="og:url" content="https://bd-etax-assistant.pages.dev/">
-<meta property="og:type" content="website">
+   <meta property="og:type" content="website">
 <meta property="og:title" content="Return submitted. Tax & rebate calculated right.">
 <meta property="og:description" content="One free prompt for your Bangladesh tax return. Every number explained before you submit.">
 <meta property="og:image" content="https://bd-etax-assistant.pages.dev/assets/hero.png">
@@ -229,7 +230,7 @@ footer code{font:12.5px var(--mono)}
         <button data-set="en" aria-pressed="true">EN</button>
         <button data-set="bn" class="b" aria-pressed="false">বাংলা</button>
       </div>
-      <a class="gh" href="https://github.com/shamsbd71/bd-etax-assistant" target="_blank" rel="noopener" aria-label="GitHub">
+      <a class="gh" href="https://github.com/mkdprogramming/bd-etax-assistant" target="_blank" rel="noopener" aria-label="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
         <span lang="en">Star on GitHub</span><span lang="bn">স্টার দিন</span>
       </a>
@@ -424,14 +425,15 @@ footer code{font:12.5px var(--mono)}
     </div>
     <div>
       <b><span lang="en">For developers</span><span lang="bn">ডেভেলপারদের জন্য</span></b>
-      <a href="https://github.com/shamsbd71/bd-etax-assistant/tree/main/skill/bd-tax-return-assistant" target="_blank" rel="noopener"><span lang="en">AI skill</span><span lang="bn">এআই স্কিল</span></a>
-      <a href="https://github.com/shamsbd71/bd-etax-assistant/blob/main/autofill/src/check.js" target="_blank" rel="noopener"><code>npm run check</code></a>
-      <a href="https://github.com/shamsbd71/bd-etax-assistant/blob/main/autofill/src/fill.js" target="_blank" rel="noopener"><code>npm run fill</code></a>
+      <a href="https://github.com/mkdprogramming/bd-etax-assistant/tree/main/skill/bd-tax-return-assistant" target="_blank" rel="noopener"><span lang="en">AI skill</span><span lang="bn">এআই স্কিল</span></a>
+      <a href="https://github.com/mkdprogramming/bd-etax-assistant/blob/main/autofill/src/check.js" target="_blank" rel="noopener"><code>npm run check</code></a>
+      <a href="https://github.com/mkdprogramming/bd-etax-assistant/blob/main/autofill/src/fill.js" target="_blank" rel="noopener"><code>npm run fill</code></a>
     </div>
     <div>
       <b><span lang="en">Project</span><span lang="bn">প্রজেক্ট</span></b>
-      <a href="https://github.com/shamsbd71/bd-etax-assistant" target="_blank" rel="noopener"><span lang="en">Star on GitHub</span><span lang="bn">GitHub-এ স্টার দিন</span></a>
-      <a href="https://github.com/shamsbd71/bd-etax-assistant/issues" target="_blank" rel="noopener"><span lang="en">Report a problem</span><span lang="bn">সমস্যা জানান</span></a>
+      <a href="https://github.com/mkdprogramming/bd-etax-assistant" target="_blank" rel="noopener"><span lang="en">Star on GitHub</span><span lang="bn">GitHub-এ স্টার দিন</span></a>
+       <a href="savings.html"><span lang="en">VAT & Savings Calculator</span>span><span lang="bn">ভ্যাট ও সাশ্রয ক্যালকুলেটর</span>span></a>a>
+      <a href="https://github.com/mkdprogramming/bd-etax-assistant/issues" target="_blank" rel="noopener"><span lang="en">Report a problem</span><span lang="bn">সমস্যা জানান</span></a>
       <a href="https://etaxnbr.gov.bd" target="_blank" rel="noopener">etaxnbr.gov.bd</a>
     </div>
   </div>
@@ -443,7 +445,7 @@ const PROMPT = `Act as my Bangladesh personal income tax return assistant for As
 (income year 1 July 2025 - 30 June 2026).
 
 Use this open-source guide as your rulebook:
-https://github.com/shamsbd71/bd-etax-assistant
+https://github.com/mkdprogramming/bd-etax-assistant
 (especially skill/bd-tax-return-assistant/SKILL.md and docs/RULES_AY2026-27.md)
 
 How to help me:
