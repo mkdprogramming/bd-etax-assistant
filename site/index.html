@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BD e-Tax Assistant — Bangladesh Income Tax, VAT & Rebate Calculator (AY 2026-27)</title>
-<meta name="description" content="Submit your Bangladesh personal income tax return (AY 2026-27) with confidence. One free prompt turns Claude or ChatGPT into a patient tax assistant: what to submit, which papers you need, zakat and donations, gifts, assets and loans, every figure explained.">
+<meta name="description" content="Bangladesh VAT, tax rebate & savings calculator (AY 2026-27). Calculate VAT at 15% or reduced rates, find your exact investment rebate, check turnover tax, and learn legal ways to save tax — free, offline, in Bangla and English.">
 <meta name="keywords" content="Bangladesh income tax calculator, VAT calculator Bangladesh, tax rebate Bangladesh, DPS rebate, NBR e-return, AY 2026-27, turnover tax, BIN registration, tax saving Bangladesh, আয়কর, ভ্যাট ক্যালকুলেটর, কর ছাড়, ডিপিএস"> <meta property="og:url" content="https://bd-etax-assistant.vercel.app/">
 <meta property="og:url" content="https://bd-etax-assistant.vercel.app/">
    <meta property="og:type" content="website">
-<meta property="og:title" content="Return submitted. Tax & rebate calculated right.">
-<meta property="og:description" content="One free prompt for your Bangladesh tax return. Every number explained before you submit.">
+<meta property="og:title" content="VAT, Rebate & Savings Calculator — Bangladesh (AY 2026-27)">
+<meta property="og:description" content="Calculate VAT, find your exact rebate, and see how much investing actually saves you. Free, offline, AY 2026-27.">
 <meta property="og:image" content="https://bd-etax-assistant.vercel.app/assets/hero.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bd-etax-assistant.vercel.app/assets/hero.png">
@@ -28,8 +28,8 @@
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#0a0d0c);--ink:light-dark(#0e1311,#eef2f0);--mute:light-dark(#56605b,#a3aca7);
   --line:light-dark(#e3e7e5,#232a27);--tint:light-dark(#f2f6f4,#121815);
-  --night:#04231a;--green:#006a4e;--field:light-dark(#006a4e,#003a2b);--mint:#5ee0a1;--red:#f42a41;
-  --onf-mute:#b9dccf;--paper:light-dark(#ffffff,#141a17);--found:light-dark(#00704f,#4fd8a4);--alarm:light-dark(#d9142c,#ff5d6e);
+  --night:#0d1b2e;--green:#1d4ed8;--field:light-dark(#1d4ed8,#0f2a5c);--mint:#fbbf24;--red:#f97316;
+  --onf-mute:#c7d6ea;--paper:light-dark(#ffffff,#141a17);--found:light-dark(#1d4ed8,#60a5fa);--alarm:light-dark(#d9142c,#ff5d6e);
   --serif:"Instrument Serif",Georgia,serif;
   --text:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
@@ -71,21 +71,21 @@ nav .gh svg{width:20px;height:20px}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible,.lang button:focus-visible,.textbtn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 .btn svg{width:18px;height:18px}
-.mint{background:var(--mint);color:#03251a}
-.mint:hover{background:#7eeab6}
+.mint{background:var(--mint);color:#1a1205}
+.mint:hover{background:#fcd34d}
 .line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
 .line:hover{box-shadow:inset 0 0 0 1.5px #fff}
 .go{background:var(--green);color:#fff}
-.go:hover{background:#00573f}
+.go:hover{background:#1e40af}
 .sm{min-height:38px;padding:0 16px;font-size:14px}
 .textbtn{background:none;border:0;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 6px}
 
 /* hero */
 .hero{position:relative;background:var(--night);color:#fff;text-align:center;overflow:hidden;padding-top:clamp(128px,11vw,168px);padding-bottom:clamp(200px,20vw,300px)}
-.hero::before{content:"";position:absolute;left:50%;top:38%;width:min(1100px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(244,42,65,.22),rgba(244,42,65,0) 70%);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,rgba(0,106,78,.55),rgba(0,106,78,0) 60%);pointer-events:none}
+.hero::before{content:"";position:absolute;left:50%;top:38%;width:min(1100px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(251,191,36,.20),rgba(251,191,36,0) 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,rgba(29,78,216,.55),rgba(29,78,216,0) 60%);pointer-events:none}
 .hero .in{position:relative;z-index:1}
-.badge{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(94,224,161,.55);color:var(--mint);font-size:15px;font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(251,191,36,.55);color:var(--mint);font-size:15px;font-weight:500}
 .badge svg{width:16px;height:16px}
 .hero h1{font-size:clamp(46px,6.6vw,100px);margin:28px auto 0;max-width:16ch}
 @media (min-width:1000px){.hero h1{max-width:none}}
@@ -93,13 +93,13 @@ html[data-lang=bn] .hero h1{font-size:clamp(40px,5.8vw,84px);max-width:none}
 .hero h1 em{font-style:italic;position:relative;white-space:nowrap}
 .hero h1 em::after{content:"";position:absolute;left:2%;right:2%;bottom:.04em;height:.07em;background:var(--red);border-radius:2px}
 html[data-lang=bn] .hero h1 em{font-style:normal}
-.hero .sub{color:#c9ddd5;margin:26px auto 0;font-size:clamp(18px,1.7vw,22px)}
+.hero .sub{color:#c7d6ea;margin:26px auto 0;font-size:clamp(18px,1.7vw,22px)}
 .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
-.hero .alt{margin-top:18px;font-size:15px;color:#a9c7bb;min-height:44px}
+.hero .alt{margin-top:18px;font-size:15px;color:#93a9c4;min-height:44px}
 .hero .alt .textbtn{color:#fff}
 .lift{position:relative;z-index:2;margin-top:calc(-1 * clamp(180px,21vw,300px));padding-inline:max(5vw,20px)}
 .lift figure{max-width:1060px;margin:0 auto}
-.lift img{border-radius:20px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 50px 90px -40px rgba(2,30,21,.65);background:#fff}
+.lift img{border-radius:20px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 50px 90px -40px rgba(13,27,46,.65);background:#fff}
 .lift figcaption{text-align:center;color:var(--mute);font-size:14px;margin-top:18px}
 .promises{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(40px,5vw,64px);font-size:16px;font-weight:500}
 .promises span{display:inline-flex;align-items:center;gap:10px}
@@ -222,7 +222,7 @@ footer code{font:12.5px var(--mono)}
 <nav>
   <div class="bar">
     <a class="mark" href="#top" aria-label="BD e-Tax Assistant, home">
-      <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#006a4e"/><circle cx="13.5" cy="10" r="6" fill="#f42a41"/></svg>
+      <svg viewBox="0 0 30 20" aria-hidden="true"><text x="15" y="16" font-size="16" font-family="sans-serif" font-weight="700" fill="#fbbf24" text-anchor="middle">৳</text></svg>
       <span>BD e-Tax Assistant</span>
     </a>
     <div class="nr">
@@ -240,14 +240,14 @@ footer code{font:12.5px var(--mono)}
 
 <header class="band hero" id="top">
   <div class="in">
-    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span lang="en">Free and open source, for AY 2026-27</span><span lang="bn">ফ্রি ও ওপেন সোর্স, করবর্ষ ২০২৬-২৭</span></span>
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span lang="en">VAT • Rebate • Savings — AY 2026-27</span><span lang="bn">ভ্যাট • রিবেট • সাশ্রয় — করবর্ষ ২০২৬-২৭</span></span>
     <h1>
-      <span lang="en">Submit your personal tax return<br> <em>with confidence</em></span>
-      <span lang="bn"><em>নিশ্চিন্তে</em> জমা দিন<br> আপনার আয়কর রিটার্ন</span>
+      <span lang="en">Pay less tax.<br> <em>Legally.</em></span>
+      <span lang="bn">কম কর দিন।<br> <em>আইনগতভাবে।</em></span>
     </h1>
     <p class="sub">
-      <span lang="en">Not sure what to submit, which papers you need, or why your wealth statement won't balance? One free prompt turns Claude or ChatGPT into a patient tax assistant that asks, calculates and explains every figure.</span>
-      <span lang="bn">কী জমা দেবেন, কোন কাগজ লাগবে, সম্পদ বিবরণী কেন মিলছে না, জানেন না? একটা ফ্রি প্রম্পটে Claude বা ChatGPT হয়ে যায় ধৈর্যশীল ট্যাক্স সহকারী: প্রশ্ন করে, হিসাব করে, প্রতিটা সংখ্যা বুঝিয়ে দেয়।</span>
+      <span lang="en">Bangladesh income tax, VAT and rebate — calculated in plain language. Find your exact rebate, check VAT in seconds, and see how much investing actually saves you. Free, offline, nothing uploaded.</span>
+      <span lang="bn">বাংলাদেশের আয়কর, ভ্যাট ও রিবেট — সহজ ভাষায় হিসাব। আপনার রিবেট কত, ভ্যাট কত, বিনিয়োগে কত বাঁচবে — জেনে নিন। ফ্রি, অফলাইন, কিছু আপলোড হয় না।</span>
     </p>
     <div class="cta">
       <a class="btn mint" data-open="claude" target="_blank" rel="noopener"><span lang="en">Start in Claude</span><span lang="bn">Claude-এ শুরু করুন</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -259,8 +259,8 @@ footer code{font:12.5px var(--mono)}
 
 <div class="lift">
   <figure>
-    <img src="assets/hero.png" width="1280" height="640" alt="A real NBR e-Return acknowledgement for AY 2026-27, personal details blurred, stamped: Return submitted. Tax and rebate calculated right.">
-    <figcaption><span lang="en">A real acknowledgement for AY 2026-27, filed with this guide. Personal details blurred.</span><span lang="bn">করবর্ষ ২০২৬-২৭-এর আসল প্রাপ্তিস্বীকারপত্র, এই গাইড দিয়ে জমা দেওয়া। ব্যক্তিগত তথ্য ঝাপসা করা।</span></figcaption>
+    <img src="assets/hero.png" width="1280" height="640" alt="BD e-Tax Assistant — VAT, rebate and savings calculator for Bangladesh, AY 2026-27.">
+    <figcaption><span lang="en">VAT, rebate & savings — calculated in your browser. Free, AY 2026-27.</span><span lang="bn">ভ্যাট, রিবেট ও সাশ্রয় — আপনার ব্রাউজারেই হিসাব। ফ্রি, করবর্ষ ২০২৬-২৭।</span></figcaption>
   </figure>
   <div class="promises">
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg><span lang="en">Never asks for your password or OTP</span><span lang="bn">পাসওয়ার্ড বা ওটিপি কখনো চায় না</span></span>
