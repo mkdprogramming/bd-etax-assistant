@@ -60,7 +60,7 @@ Never ask for my password, OTP or bank account numbers. Remind me that the porta
 Tax & Payment page is the final calculation. You may answer in Bangla if I write in Bangla.
 ```
 
-> 🌐 Landing page: **[bd-etax-assistant.pages.dev](https://bd-etax-assistant.pages.dev)** (English and Bangla, one-click start in Claude or ChatGPT).
+> 🌐 Landing page: **[bd-etax-assistant.vercel.app](https://bd-etax-assistant.vercel.app)** (English and Bangla, one-click start in Claude or ChatGPT).
 >
 > 💡 Want the full experience (portal autofill, offline checker, lawyer pack)? See [Quick start](#-quick-start) below.
 
