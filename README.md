@@ -4,8 +4,8 @@
 
 # 🇧🇩 BD e-Tax Assistant
 
-**File your Bangladesh personal income tax return with confidence.**
-An interview-driven AI skill, an offline tax & wealth-statement checker, and a browser autofill that prepares your NBR e-return draft and stops at **Return View** for you to review.
+**File your Bangladesh personal income tax return with confidence — and find out how much tax you can actually save.**
+An interview-driven AI skill, an offline tax & wealth-statement checker, a browser autofill that prepares your NBR e-return draft and stops at **Return View** for you to review — plus a **VAT, rebate & savings calculator** that shows your real cost saving in plain language.
 
 ![AY](https://img.shields.io/badge/Assessment%20Year-2026--27-006a4e)
 ![Portal](https://img.shields.io/badge/Portal-etaxnbr.gov.bd-2e7d32)
@@ -14,6 +14,19 @@ An interview-driven AI skill, an offline tax & wealth-statement checker, and a b
 ![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
 </div>
+
+---
+
+## ✨ New in this fork: VAT, rebate & real savings
+
+| New tool | What it does |
+|---|---|
+| 🧮 **VAT calculator** — [`site/savings.html`](site/savings.html) | Add or remove VAT at 15%, 10%, 7.5%, 5% or 2.4%, with sector presets (IT services 5%, non-AC restaurant 7.5%, furniture 7.5%, MS rod 5%, medicine retail 2.4%). Shows net VAT payable after input tax credit (15% rate only). |
+| 💰 **Rebate optimizer** — [`site/savings.html#rebate`](site/savings.html) | Enter your taxable income and investments (DPS, life insurance, mutual funds, shares, provident fund). It tells you the **exact extra investment that gives the full rebate** — and the tax it saves. Every Tk 1,000 invested up to that point saves Tk 100 in tax, and you keep the investment. |
+| 🏪 **Turnover checker** — [`site/savings.html#turnover`](site/savings.html) | Enter annual turnover: below Tk 30 lakh nothing is needed, Tk 30–50 lakh means turnover-tax enlistment at 4%, above Tk 50 lakh means VAT registration + BIN (thresholds changed January 2025 — the old Tk 3 crore limit no longer applies). |
+| 💡 **7 ways to actually save** | File July–September (5% rebate, max Tk 25,000), invest the optimal amount, keep DPS within Tk 1,20,000 a year, use the salary exemption, claim every TDS credit, use approved donations, and keep Mushak 6.3 invoices to claim input VAT credit. |
+
+Everything runs in the browser — no data leaves your computer. English and Bangla.
 
 ---
 
@@ -26,7 +39,7 @@ Act as my Bangladesh personal income tax return assistant for Assessment Year 20
 (income year 1 July 2025 - 30 June 2026).
 
 Use this open-source guide as your rulebook:
-https://github.com/shamsbd71/bd-etax-assistant
+https://github.com/mkdprogramming/bd-etax-assistant
 (especially skill/bd-tax-return-assistant/SKILL.md and docs/RULES_AY2026-27.md)
 
 How to help me:
@@ -61,6 +74,7 @@ Tax & Payment page is the final calculation. You may answer in Bangla if I write
 | 🧮 [`autofill/src/check.js`](autofill/src/check.js) | Offline estimate of your tax, rebate and wealth-statement **Difference**, with plain-language warnings |
 | 🤖 [`autofill/src/fill.js`](autofill/src/fill.js) | Playwright script: you sign in, it fills the draft from your data file, saves each page, and opens **Return View**. It never pays or submits |
 | 📚 [`docs/`](docs) | Rules for AY 2026-27, the wealth statement explained, portal walkthrough |
+| 💰 [`site/savings.html`](site/savings.html) | **New in this fork:** VAT calculator, rebate optimizer, turnover checker and 7 real cost-saving tips (English + Bangla) |
 
 ---
 
@@ -101,6 +115,16 @@ Tax & Payment page is the final calculation. You may answer in Bangla if I write
 | 🧾 Minimum tax | **Tk 5,000** |
 | 📄 Uploads | None. Keep your documents for audit |
 
+### 🧾 VAT rules (2026-27)
+
+| Topic | Rule |
+|---|---|
+| Standard rate | **15%** on most goods and services — the only rate with input tax credit |
+| Reduced rates | **10%, 7.5%, 5%, 2.4%** for specific sectors (e.g. IT services 5%, non-AC restaurant 7.5%, medicine retail 2.4%) — no input credit |
+| Registration | Annual turnover **above Tk 50 lakh** → VAT registration + BIN (changed January 2025; was Tk 3 crore) |
+| Turnover tax | Turnover **Tk 30–50 lakh** → enlistment, **4% of turnover**, no input credit |
+| Returns | Monthly (Mushak 9.1) |
+
 ---
 
 ## 🚀 Quick start
@@ -125,6 +149,9 @@ npm run fill      # opens a browser; you sign in; it fills; it stops at Return V
 ```
 Choose steps with `STEPS=` in `.env`. Review every page, then **you** click **Pay Now** → **Proceed to online return** → OTP.
 
+### 4) Calculate VAT, rebate and savings in the browser
+Open [`site/savings.html`](site/savings.html) — no install, no signup, nothing uploaded. It works offline.
+
 ---
 
 ## 🔐 Safety by design
@@ -147,6 +174,9 @@ bd-etax-assistant/
 │   ├── src/rules.js                 AY 2026-27 rates
 │   ├── data/return.example.json     example data (copy → return.json)
 │   └── .env.example                 settings
+├── site/
+│   ├── index.html                   landing page (English + Bangla)
+│   └── savings.html                 VAT calculator, rebate optimizer, turnover checker (new)
 ├── docs/                            rules, wealth statement, portal guide, screenshots
 ├── CONTRIBUTING.md
 └── LICENSE
@@ -164,8 +194,22 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
+## 🔍 About this project
+
+Bangladesh income tax calculator, VAT calculator, tax rebate calculator and NBR e-return helper for Assessment Year 2026-27. Calculate your Bangladesh income tax by slab, find your investment rebate on DPS, life insurance, mutual funds and provident fund, check VAT at 15% or reduced rates, check whether your business needs VAT registration or turnover tax, and learn how to save tax legally — file early, invest the optimal amount, claim TDS credit and input VAT credit.
+
+বাংলাদেশ আয়কর ক্যালকুলেটর, ভ্যাট ক্যালকুলেটর, কর ছাড় (রিবেট) ক্যালকুলেটর ও এনবিআর ই-রিটার্ন সহায়ক — ২০২৬-২৭ করবর্ষ। স্ল্যাব অনুযায়ী আয়কর হিসাব করুন, DPS, জীবন বীমা, মিউচুয়াল ফান্ড ও ভবিষ্য তহবিলে বিনিয়োগের রিবেট জানুন, ১৫% বা কম হারে ভ্যাট হিসাব করুন, ব্যবসায় ভ্যাট নিবন্ধন নাকি টার্নওভার ট্যাক্স লাগবে তা যাচাই করুন, এবং আইনগতভাবে কর বাঁচানোর উপায় শিখুন।
+
+Keywords: Bangladesh income tax, VAT calculator Bangladesh, tax rebate Bangladesh, DPS rebate, NBR e-return, AY 2026-27, turnover tax, BIN registration, tax saving Bangladesh, income tax slab, আয়কর, ভ্যাট ক্যালকুলেটর, কর ছাড়, ডিপিএস, ই-রিটার্ন।
+
+---
+
 ## ⚖️ Disclaimer
 This project is for education and personal convenience. It is not tax or legal advice and is not affiliated with the National Board of Revenue. Verify rules on official sources and consult a registered tax practitioner for your situation.
 
 ## 📄 License
 [MIT](LICENSE)
+
+---
+
+Original project by [shamsbd71](https://github.com/shamsbd71/bd-etax-assistant). VAT, rebate & savings tools added in this fork by [Md Muktadir Rahman](https://github.com/mkdprogramming) — questions? [WhatsApp +880 1748-427330](https://wa.me/8801748427330).
