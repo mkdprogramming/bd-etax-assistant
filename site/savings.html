@@ -309,5 +309,32 @@ renderVat(); renderTurnover(); renderRebate();
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
   <script defer src="/_vercel/insights/script.js"></script>
+
+<div id="visitor-card" style="max-width:560px;margin:28px auto 40px;padding:18px 20px;border-radius:14px;background:#0d1b2e;color:#fff;box-shadow:0 8px 24px rgba(13,27,46,.25);font-family:inherit">
+  <div style="font-weight:700;font-size:17px;margin-bottom:6px">Your visit &middot; আপনার ভিজিট</div>
+  <div style="font-size:14px;line-height:1.9;color:#c7d6ea">
+    <div>IP: <span id="v-ip" style="color:#fbbf24">Detecting&hellip;</span></div>
+    <div>Location / অবস্থান: <span id="v-loc" style="color:#fbbf24">Detecting&hellip;</span></div>
+    <div>Network / নেটওয়ার্ক: <span id="v-isp" style="color:#fbbf24">Detecting&hellip;</span></div>
+  </div>
+  <div style="font-size:12px;color:#8fa8c4;margin-top:8px">This info is visible only to you &middot; এই তথ্য শুধু আপনিই দেখছেন</div>
+</div>
+<script>
+(function(){
+  function set(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
+  function fill(d){
+    if(d && d.ip) set('v-ip', d.ip);
+    var loc=[]; if(d.city)loc.push(d.city); if(d.region)loc.push(d.region); if(d.country)loc.push(d.country);
+    if(loc.length) set('v-loc', loc.join(', '));
+    if(d.isp) set('v-isp', d.isp);
+  }
+  fetch('https://ipwho.is/').then(function(r){return r.json();}).then(function(d){
+    if(d && d.success){ fill(d); }
+    else { fetch('https://api.ipify.org?format=json').then(function(r){return r.json();}).then(function(j){ if(j&&j.ip)set('v-ip',j.ip); set('v-loc','Not available'); set('v-isp','Not available'); }); }
+  }).catch(function(){
+    fetch('https://api.ipify.org?format=json').then(function(r){return r.json();}).then(function(j){ if(j&&j.ip)set('v-ip',j.ip); set('v-loc','Not available'); set('v-isp','Not available'); }).catch(function(){ set('v-ip','Not available'); set('v-loc','Not available'); set('v-isp','Not available'); });
+  });
+})();
+</script>
 </body>
 </html>
