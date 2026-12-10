@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAT, Tax Rebate &amp; Savings Calculator — Bangladesh (AY 2026-27) | BD e-Tax Assistant</title>
+<meta name="description" content="Free Bangladesh VAT calculator (15%, 10%, 7.5%, 5%, 2.4%), income tax rebate optimizer, turnover-tax checker and real cost-saving tips. How much tax you actually save by investing in DPS, life insurance and mutual funds — AY 2026-27, NBR rules.">
+<meta name="keywords" content="Bangladesh VAT calculator, VAT calculator Bangladesh, income tax rebate Bangladesh, tax rebate calculator, DPS rebate, NBR e-return, AY 2026-27, Bangladesh income tax, turnover tax, BIN registration, tax saving Bangladesh, আয়কর, ভ্যাট ক্যালকুলেটর, কর ছাড়, ডিপিএস">
+<meta name="author" content="Md Muktadir Rahman">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VAT, Rebate & Savings Calculator — Bangladesh">
+<meta property="og:description" content="Calculate VAT, find your exact tax rebate, and see how much money investing actually saves you. Free, offline, AY 2026-27.">
+<meta name="theme-color" content="#04231a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the VAT rate in Bangladesh?","acceptedAnswer":{"@type":"Answer","text":"The standard VAT rate in Bangladesh is 15%. Reduced (truncated) rates of 10%, 7.5%, 5% and 2.4% apply to specific goods and services, for example IT services at 5% and non-AC restaurants at 7.5%. Only the 15% rate allows input tax credit."}},
+{"@type":"Question","name":"How much tax rebate can I get on investment in Bangladesh?","acceptedAnswer":{"@type":"Answer","text":"For Assessment Year 2026-27 the investment rebate is the lowest of 10% of your eligible investment (DPS up to Tk 1,20,000 a year, life insurance premium, mutual funds, listed shares, provident fund) or 3% of your taxable income."}},
+{"@type":"Question","name":"When must a business register for VAT in Bangladesh?","acceptedAnswer":{"@type":"Answer","text":"Annual turnover above Tk 50 lakh in 12 months requires VAT registration and a BIN. Turnover above Tk 30 lakh but not above Tk 50 lakh requires enlistment for turnover tax at 4% of turnover."}},
+{"@type":"Question","name":"How can I save tax in Bangladesh legally?","acceptedAnswer":{"@type":"Answer","text":"File early (July-September) for a 5% rebate up to Tk 25,000, invest enough in DPS, life insurance or mutual funds to claim the full investment rebate, use the salary exemption, claim TDS credit on bank interest, and keep Mushak 6.3 invoices to claim input VAT credit."}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a0d0c);--ink:light-dark(#0e1311,#eef2f0);--mute:light-dark(#56605b,#a3aca7);
+  --line:light-dark(#e3e7e5,#232a27);--tint:light-dark(#f2f6f4,#121815);
+  --night:#04231a;--green:#006a4e;--field:light-dark(#006a4e,#003a2b);--mint:#5ee0a1;--red:#f42a41;
+  --paper:light-dark(#ffffff,#141a17);--found:light-dark(#00704f,#4fd8a4);
+  --serif:"Instrument Serif",Georgia,serif;
+  --text:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+html[data-lang=bn]{--serif:"Noto Serif Bengali",serif;--text:"Noto Sans Bengali",system-ui,sans-serif}
+html[data-lang=en] [lang=bn],html[data-lang=bn] [lang=en]{display:none!important}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,20px)}
+nav{position:absolute;top:0;left:0;right:0;z-index:30;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+nav .bar{display:flex;align-items:center;justify-content:space-between;height:76px;padding-inline:max(5vw,20px)}
+.mark{display:flex;gap:12px;align-items:center;font-weight:600;font-size:17px;text-decoration:none}
+.nr{display:flex;gap:12px;align-items:center}
+.lang{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
+.lang button{border:0;background:none;cursor:pointer;font-size:14px;font-weight:600;padding:6px 13px;border-radius:999px;color:rgba(255,255,255,.75);min-height:34px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--night)}
+.lang .b{font-family:"Noto Sans Bengali",sans-serif}
+.hero{background:var(--night);color:#fff;text-align:center;padding:clamp(128px,11vw,160px) max(5vw,20px) 64px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.4vw,68px);line-height:1.05;max-width:20ch;margin:0 auto}
+.hero p{color:#c9ddd5;max-width:62ch;margin:22px auto 0;font-size:clamp(17px,1.6vw,20px)}
+.hero .back{display:inline-block;margin-top:28px;color:var(--mint);font-weight:600;text-decoration:none}
+main{padding:48px 0 80px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px);margin-bottom:28px}
+.card h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin-bottom:6px}
+.card .lede{color:var(--mute);margin-bottom:22px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;font:inherit;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--mint);outline-offset:1px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.presets button{border:1.5px solid var(--line);background:var(--tint);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.seg{display:flex;gap:8px;margin-bottom:16px}
+.seg button{flex:1;border:1.5px solid var(--line);background:var(--tint);color:var(--ink);border-radius:12px;padding:12px;font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.out{background:var(--tint);border-radius:14px;padding:18px 20px;margin-top:8px}
+.out .row{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line)}
+.out .row:first-child{border-top:0}
+.out .row b{font-size:18px;white-space:nowrap}
+.out .big b{font-size:24px;color:var(--found)}
+.note{font-size:15px;color:var(--mute);margin-top:14px}
+.note b{color:var(--ink)}
+.callout{border-left:4px solid var(--mint);background:var(--tint);border-radius:0 14px 14px 0;padding:16px 20px;margin-top:16px}
+.callout b{color:var(--found)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tip{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tip h3{font-size:18px;margin-bottom:6px}
+.tip p{color:var(--mute);font-size:15.5px}
+.tip p b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mute);font-size:15px}
+footer a{color:var(--ink);font-weight:600}
+@media (max-width:640px){.out .row b{font-size:16px}.out .big b{font-size:20px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="bar">
+    <a class="mark" href="index.html"><span>🇧🇩 BD e-Tax Assistant</span></a>
+    <div class="nr">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-set="en" aria-pressed="true">EN</button>
+        <button data-set="bn" class="b" aria-pressed="false">বাংলা</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1><span lang="en">VAT, Rebate &amp; Real Savings Calculator</span><span lang="bn">ভ্যাট, রিবেট ও আসল সাশ্রয় ক্যালকুলেটর</span></h1>
+  <p><span lang="en">Bangladesh income tax, VAT and rebate — calculated the way NBR does it, in plain language. Find out how much money investing actually saves you. Free, offline, nothing leaves your browser.</span><span lang="bn">বাংলাদেশের আয়কর, ভ্যাট ও রিবেট — এনবিআরের নিয়মে, সহজ ভাষায়। বিনিয়োগ করলে আসলে কত টাকা বাঁচবে, জেনে নিন। ফ্রি, অফলাইন — আপনার তথ্য ব্রাউজারেই থাকে।</span></p>
+  <a class="back" href="index.html">← <span lang="en">Back to the e-Tax Assistant</span><span lang="bn">ই-ট্যাক্স অ্যাসিস্ট্যান্টে ফিরুন</span></a>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- 1. VAT -->
+<section class="card" id="vat">
+  <h2><span lang="en">1. VAT calculator</span><span lang="bn">১. ভ্যাট ক্যালকুলেটর</span></h2>
+  <p class="lede"><span lang="en">Standard VAT is 15%. Reduced (truncated) rates apply to specific goods and services. Only the 15% rate lets a business claim input tax credit.</span><span lang="bn">সাধারণ ভ্যাট ১৫%। নির্দিষ্ট পণ্য ও সেবায় কম হার (ট্রাঙ্কেটেড) প্রযোজ্য। শুধু ১৫% হারে ইনপুট ট্যাক্স ক্রেডিট নেওয়া যায়।</span></p>
+  <div class="seg" role="group" aria-label="Mode">
+    <button id="vat-add" aria-pressed="true"><span lang="en">Add VAT to price</span><span lang="bn">দামে ভ্যাট যোগ করুন</span></button>
+    <button id="vat-extract" aria-pressed="false"><span lang="en">Price already includes VAT</span><span lang="bn">দামে ভ্যাট ধরাই আছে</span></button>
+  </div>
+  <div class="grid">
+    <div><label for="vat-amount"><span lang="en">Amount (Tk)</span><span lang="bn">টাকার পরিমাণ</span></label><input id="vat-amount" type="number" min="0" value="10000"></div>
+    <div><label for="vat-rate"><span lang="en">VAT rate</span><span lang="bn">ভ্যাটের হার</span></label>
+      <select id="vat-rate">
+        <option value="0.15">15% — standard (most goods &amp; services)</option>
+        <option value="0.10">10% — reduced</option>
+        <option value="0.075">7.5% — reduced (e.g. non-AC restaurant, furniture)</option>
+        <option value="0.05">5% — reduced (e.g. IT services, MS rod)</option>
+        <option value="0.024">2.4% — medicine retail</option>
+      </select>
+    </div>
+    <div><label for="vat-input"><span lang="en">Input VAT you already paid (Tk, optional)</span><span lang="bn">ইনপুট ভ্যাট যা দিয়েছেন (ঐচ্ছিক)</span></label><input id="vat-input" type="number" min="0" value="0"></div>
+  </div>
+  <div class="presets" id="vat-presets">
+    <button data-rate="0.15" aria-pressed="true"><span lang="en">General · 15%</span><span lang="bn">সাধারণ · ১৫%</span></button>
+    <button data-rate="0.05"><span lang="en">IT services · 5%</span><span lang="bn">আইটি সেবা · ৫%</span></button>
+    <button data-rate="0.075"><span lang="en">Non-AC restaurant · 7.5%</span><span lang="bn">নন-এসি রেস্টুরেন্ট · ৭.৫%</span></button>
+    <button data-rate="0.075"><span lang="en">Furniture · 7.5%</span><span lang="bn">ফার্নিচার · ৭.৫%</span></button>
+    <button data-rate="0.05"><span lang="en">MS rod · 5%</span><span lang="bn">এমএস রড · ৫%</span></button>
+    <button data-rate="0.024"><span lang="en">Medicine retail · 2.4%</span><span lang="bn">ওষুধের দোকান · ২.৪%</span></button>
+  </div>
+  <div class="out" id="vat-out"></div>
+  <p class="note" id="vat-note"></p>
+</section>
+
+<!-- 2. Turnover regime -->
+<section class="card" id="turnover">
+  <h2><span lang="en">2. Does your business need VAT registration?</span><span lang="bn">২. আপনার ব্যবসায় কি ভ্যাট নিবন্ধন লাগবে?</span></h2>
+  <p class="lede"><span lang="en">Thresholds changed in January 2025: the old Tk 3 crore registration limit is now Tk 50 lakh. Enter your annual turnover.</span><span lang="bn">২০২৫ সালের জানুয়ারিতে সীমা বদলেছে: আগের ৩ কোটি টাকার সীমা এখন ৫০ লাখ টাকা। আপনার বার্ষিক টার্নওভার দিন।</span></p>
+  <div class="grid">
+    <div><label for="to-amount"><span lang="en">Annual turnover, last 12 months (Tk)</span><span lang="bn">বার্ষিক টার্নওভার, গত ১২ মাস (টাকা)</span></label><input id="to-amount" type="number" min="0" value="4200000"></div>
+  </div>
+  <div class="out" id="to-out"></div>
+  <p class="note"><span lang="en"><b>Note:</b> importers, exporters and some service providers must register whatever the turnover. A BIN is now needed to open a business bank account or renew a trade licence. Verify on vat.gov.bd (e-VAT).</span><span lang="bn"><b>মনে রাখবেন:</b> আমদানিকারক, রপ্তানিকারক ও কিছু সেবা প্রতিষ্ঠানকে টার্নওভার যাই হোক নিবন্ধন নিতে হয়। ব্যবসায়িক ব্যাংক অ্যাকাউন্ট খুলতে বা ট্রেড লাইসেন্স নবায়নে এখন BIN লাগে। vat.gov.bd (ই-ভ্যাট) থেকে যাচাই করুন।</span></p>
+</section>
+
+<!-- 3. Rebate optimizer -->
+<section class="card" id="rebate">
+  <h2><span lang="en">3. Rebate optimizer — what investing really saves you</span><span lang="bn">৩. রিবেট অপটিমাইজার — বিনিয়োগে আসলে কত বাঁচবে</span></h2>
+  <p class="lede"><span lang="en">AY 2026-27: rebate = lowest of 10% of eligible investment or 3% of taxable income. The trick most people miss: the rebate is capped, so there is an exact investment amount that gives the full rebate — investing more than that saves no extra tax.</span><span lang="bn">২০২৬-২৭ করবর্ষ: রিবেট = যোগ্য বিনিয়োগের ১০% অথবা করযোগ্য আয়ের ৩% — যেটা কম। বেশিরভাগ মানুষ যা মিস করেন: রিবেটের সীমা আছে, তাই পূর্ণ রিবেট পেতে ঠিক কত বিনিয়োগ দরকার — তার বেশি বিনিয়োগে আর কর বাঁচে না।</span></p>
+  <div class="grid">
+    <div><label for="rb-taxable"><span lang="en">Taxable income (Tk / year)</span><span lang="bn">করযোগ্য আয় (টাকা / বছর)</span></label><input id="rb-taxable" type="number" min="0" value="1000000"></div>
+    <div><label for="rb-dps"><span lang="en">DPS paid this year (Tk, max 1,20,000 counts)</span><span lang="bn">এই বছরে DPS (টাকা, সর্বোচ্চ ১,২০,০০০ গণ্য হয়)</span></label><input id="rb-dps" type="number" min="0" value="60000"></div>
+    <div><label for="rb-life"><span lang="en">Life insurance premium (Tk)</span><span lang="bn">জীবন বীমার প্রিমিয়াম (টাকা)</span></label><input id="rb-life" type="number" min="0" value="0"></div>
+    <div><label for="rb-mf"><span lang="en">Mutual funds / unit certificates (Tk)</span><span lang="bn">মিউচুয়াল ফান্ড / ইউনিট সার্টিফিকেট (টাকা)</span></label><input id="rb-mf" type="number" min="0" value="0"></div>
+    <div><label for="rb-shares"><span lang="en">Listed shares bought (Tk)</span><span lang="bn">তালিকাভুক্ত শেয়ার কেনা (টাকা)</span></label><input id="rb-shares" type="number" min="0" value="0"></div>
+    <div><label for="rb-pf"><span lang="en">Provident fund, own + employer (Tk)</span><span lang="bn">ভবিষ্য তহবিল, নিজের + নিয়োগকর্তার (টাকা)</span></label><input id="rb-pf" type="number" min="0" value="0"></div>
+  </div>
+  <div class="out" id="rb-out"></div>
+  <div class="callout" id="rb-callout"></div>
+  <p class="note"><span lang="en"><b>Early filing bonus:</b> file 1 July–30 September and you get 5% off the tax payable (max Tk 25,000). Filing after 31 December adds extra tax. FDR, gold and land do <b>not</b> count for rebate.</span><span lang="bn"><b>আগে জমার বোনাস:</b> ১ জুলাই–৩০ সেপ্টেম্বরের মধ্যে জমা দিলে প্রদেয় করের ৫% ছাড় (সর্বোচ্চ ২৫,০০০ টাকা)। ৩১ ডিসেম্বরের পর জমা দিলে অতিরিক্ত কর। FDR, সোনা ও জমি রিবেটের জন্য গণ্য হয় <b>না</b>।</span></p>
+</section>
+
+<!-- 4. Savings guide -->
+<section class="card" id="save">
+  <h2><span lang="en">4. Seven ways to actually save money</span><span lang="bn">৪. আসলে টাকা বাঁচানোর সাতটি উপায়</span></h2>
+  <p class="lede"><span lang="en">Not tricks — the legal levers that change the number on the portal's Tax &amp; Payment page.</span><span lang="bn">কোনো ফাঁকি নয় — আইনগত সেই উপায়গুলো, যা পোর্টালের Tax &amp; Payment পাতার সংখ্যাটা বদলে দেয়।</span></p>
+  <div class="tips">
+    <div class="tip"><h3>🗓️ <span lang="en">File in July–September</span><span lang="bn">জুলাই–সেপ্টেম্বরে জমা দিন</span></h3><p><span lang="en"><b>5% off your tax, up to Tk 25,000</b> — the easiest saving there is. December is the last safe month; from January you pay extra.</span><span lang="bn"><b>করের ৫% ছাড়, সর্বোচ্চ ২৫,০০০ টাকা</b> — সবচেয়ে সহজ সাশ্রয়। ডিসেম্বর শেষ নিরাপদ মাস; জানুয়ারি থেকে অতিরিক্ত কর।</span></p></div>
+    <div class="tip"><h3>🎯 <span lang="en">Invest exactly the optimal amount</span><span lang="bn">ঠিক যতটুকু দরকার, ততটুকু বিনিয়োগ করুন</span></h3><p><span lang="en">Use the optimizer above. <b>Every Tk 1,000 invested (up to the optimal point) saves Tk 100 in tax</b> — and you keep the investment. Investing beyond the cap saves nothing extra.</span><span lang="bn">উপরের অপটিমাইজার ব্যবহার করুন। <b>অপটিমাল পয়েন্ট পর্যন্ত প্রতি ১,০০০ টাকা বিনিয়োগে ১০০ টাকা কর বাঁচে</b> — আর বিনিয়োগের টাকাটা আপনারই থাকে। সীমার বেশি বিনিয়োগে বাড়তি কর বাঁচে না।</span></p></div>
+    <div class="tip"><h3>🏦 <span lang="en">Keep DPS within Tk 1,20,000 a year</span><span lang="bn">DPS বছরে ১,২০,০০০ টাকার মধ্যে রাখুন</span></h3><p><span lang="en">Only the first Tk 1,20,000 of DPS counts for rebate. A bigger DPS still earns profit — but the extra gives no rebate, so split it with life insurance or mutual funds instead.</span><span lang="bn">রিবেটের জন্য শুধু প্রথম ১,২০,০০০ টাকার DPS গণ্য হয়। বড় DPS-এ মুনাফা মিলবে — কিন্তু বাড়তি অংশে রিবেট নেই, তাই বাকিটা জীবন বীমা বা মিউচুয়াল ফান্ডে দিন।</span></p></div>
+    <div class="tip"><h3>💼 <span lang="en">Use the salary exemption fully</span><span lang="bn">বেতনের ছাড় পুরোপুরি ব্যবহার করুন</span></h3><p><span lang="en">Lower of <b>1/3 of salary or Tk 5,00,000</b> is exempt — one lump sum covering house rent, medical, conveyance and bonus. Make sure your employer shows allowances separately so the exemption applies.</span><span lang="bn"><b>বেতনের এক-তৃতীয়াংশ বা ৫,০০,০০০ টাকা</b> — যেটা কম — করমুক্ত। বাড়ি ভাড়া, চিকিৎসা, যাতায়াত ও বোনাস সব এর মধ্যে। ভাতাগুলো আলাদা দেখানো হয়েছে কি না, নিশ্চিত করুন।</span></p></div>
+    <div class="tip"><h3>🧾 <span lang="en">Claim every TDS credit</span><span lang="bn">সব TDS ক্রেডিট দাবি করুন</span></h3><p><span lang="en">Banks deduct 10% tax on interest and DPS profit (15% without TIN). That is <b>not extra tax — it is a credit</b> against your payable tax. Collect the tax certificate from every bank.</span><span lang="bn">ব্যাংক সুদ ও DPS মুনাফায় ১০% কর কেটে রাখে (TIN ছাড়া ১৫%)। এটা <b>বাড়তি কর নয় — প্রদেয় করের বিপরীতে ক্রেডিট</b>। প্রতিটি ব্যাংক থেকে ট্যাক্স সার্টিফিকেট সংগ্রহ করুন।</span></p></div>
+    <div class="tip"><h3>🤲 <span lang="en">Approved donations lower taxable income</span><span lang="bn">অনুমোদিত দান করযোগ্য আয় কমায়</span></h3><p><span lang="en">Donations to approved bodies (e.g. As-Sunnah Foundation, through banking channel) are <b>deducted from your income</b> before the slabs apply — so they cut tax at your highest slab rate. Keep the acknowledgement.</span><span lang="bn">অনুমোদিত প্রতিষ্ঠানে দান (যেমন আস-সুন্নাহ ফাউন্ডেশন, ব্যাংকিং চ্যানেলে) <b>আয় থেকে বাদ যায়</b> — তাই সর্বোচ্চ স্ল্যাবের হারে কর কমে। রসিদ সংরক্ষণ করুন।</span></p></div>
+    <div class="tip"><h3>🧾 <span lang="en">For business: keep Mushak 6.3, claim input credit</span><span lang="bn">ব্যবসার জন্য: মুশক ৬.৩ রাখুন, ইনপুট ক্রেডিট নিন</span></h3><p><span lang="en">At 15% VAT, the VAT you paid on purchases is <b>deducted from the VAT you collected</b> — you only pay the difference. No invoice, no credit. At reduced rates there is no credit, so compare: 4% turnover tax vs 15% with credit — if you buy a lot, 15% with credit is often cheaper.</span><span lang="bn">১৫% ভ্যাটে কেনাকাটায় দেওয়া ভ্যাট <b>আদায় করা ভ্যাট থেকে বাদ যায়</b> — শুধু পার্থক্যটুকু দিতে হয়। চালান নেই তো ক্রেডিট নেই। কম হারে ক্রেডিট নেই, তাই হিসাব করুন: ৪% টার্নওভার ট্যাক্স বনাম ক্রেডিটসহ ১৫% — কেনাকাটা বেশি হলে ১৫%+ক্রেডিট প্রায়ই সস্তা।</span></p></div>
+  </div>
+</section>
+
+<section class="card" id="sources">
+  <h2><span lang="en">Sources &amp; disclaimer</span><span lang="bn">তথ্যসূত্র ও দায়মুক্তি</span></h2>
+  <p class="note"><span lang="en">Rates: Value Added Tax and Supplementary Duty Act 2012 (as amended by the Finance Act 2026), Income Tax Act 2023, AY 2026-27 rules as computed by the NBR e-return portal. The portal's Tax &amp; Payment page is the final calculation. This page is education, not tax or legal advice, and is not affiliated with the National Board of Revenue. When in doubt, ask a registered tax practitioner.</span><span lang="bn">হার: মূল্য সংযোজন কর ও সম্পূরক শুল্ক আইন ২০১২ (অর্থ আইন ২০২৬ দ্বারা সংশোধিত), আয়কর আইন ২০২৩, ২০২৬-২৭ করবর্ষের নিয়ম — এনবিআর ই-রিটার্ন পোর্টালের হিসাব অনুযায়ী। চূড়ান্ত হিসাব পোর্টালের Tax &amp; Payment পাতা। এই পাতা শিক্ষামূলক, কর বা আইনি পরামর্শ নয়, জাতীয় রাজস্ব বোর্ডের সাথে সম্পর্কিত নয়। সন্দেহ থাকলে নিবন্ধিত কর আইনজীবীর পরামর্শ নিন।</span></p>
+  <p class="note"><span lang="en">Original project by <a href="https://github.com/shamsbd71/bd-etax-assistant" target="_blank" rel="noopener">shamsbd71</a>. VAT, rebate &amp; savings tools added in this fork by <a href="https://github.com/mkdprogramming" target="_blank" rel="noopener">Md Muktadir Rahman</a> — questions? <a href="https://wa.me/8801748427330" target="_blank" rel="noopener">WhatsApp +880 1748-427330</a>.</span><span lang="bn">মূল প্রজেক্ট: <a href="https://github.com/shamsbd71/bd-etax-assistant" target="_blank" rel="noopener">shamsbd71</a>। এই ফর্কে ভ্যাট, রিবেট ও সাশ্রয় টুল যোগ করেছেন <a href="https://github.com/mkdprogramming" target="_blank" rel="noopener">মোঃ মুক্তাদির রহমান</a> — প্রশ্ন থাকলে <a href="https://wa.me/8801748427330" target="_blank" rel="noopener">WhatsApp +880 1748-427330</a>।</span></p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span lang="en">BD e-Tax Assistant — VAT, rebate &amp; savings calculator (AY 2026-27). Free and open source (MIT). Not affiliated with the National Board of Revenue.</span><span lang="bn">বিডি ই-ট্যাক্স অ্যাসিস্ট্যান্ট — ভ্যাট, রিবেট ও সাশ্রয় ক্যালকুলেটর (২০২৬-২৭ করবর্ষ)। ফ্রি ও ওপেন সোর্স (MIT)। জাতীয় রাজস্ব বোর্ডের সাথে সম্পর্কিত নয়।</span></p>
+    <p style="margin-top:10px"><a href="index.html">← <span lang="en">Back to the e-Tax Assistant</span><span lang="bn">ই-ট্যাক্স অ্যাসিস্ট্যান্টে ফিরুন</span></a> · <a href="https://github.com/mkdprogramming/bd-etax-assistant" target="_blank" rel="noopener">GitHub</a> · <a href="https://etaxnbr.gov.bd" target="_blank" rel="noopener">etaxnbr.gov.bd</a></p>
+  </div>
+</footer>
+
+<script>
+/* CALC-START — pure functions (tested offline) */
+const RULES = {
+  slabs: [[400000,0],[300000,0.10],[400000,0.15],[500000,0.20],[2000000,0.25],[Infinity,0.30]],
+  rebateRateOnInvestment: 0.10, rebateCapOfTaxable: 0.03, dpsAnnualCap: 120000, minimumTax: 5000,
+  earlyFilingRate: 0.05, earlyFilingCap: 25000,
+  vatRegistration: 5000000, turnoverEnlistment: 3000000, turnoverTaxRate: 0.04
+};
+function slabTax(income, slabs = RULES.slabs) {
+  let left = Math.max(0, income), tax = 0;
+  for (const [width, rate] of slabs) { const part = Math.min(left, width); tax += part * rate; left -= part; if (left <= 0) break; }
+  return Math.round(tax);
+}
+function rebateCalc(taxable, eligible) {
+  const gross = slabTax(taxable);
+  const rebate = Math.min(eligible * RULES.rebateRateOnInvestment, taxable * RULES.rebateCapOfTaxable, gross);
+  const payable = gross > 0 ? Math.max(gross - rebate, RULES.minimumTax) : 0;
+  return { gross, rebate, payable };
+}
+function rebateOptimize(taxable, eligible) {
+  const cur = rebateCalc(taxable, eligible);
+  const maxRebate = Math.min(taxable * RULES.rebateCapOfTaxable, cur.gross);
+  const optimalInvestment = maxRebate / RULES.rebateRateOnInvestment;
+  const extra = Math.max(0, Math.round(optimalInvestment - eligible));
+  const extraSaving = Math.max(0, Math.round(maxRebate - cur.rebate));
+  const earlyBonus = Math.min(Math.round(cur.payable * RULES.earlyFilingRate), RULES.earlyFilingCap);
+  return { ...cur, maxRebate: Math.round(maxRebate), optimalInvestment: Math.round(optimalInvestment), extra, extraSaving, earlyBonus };
+}
+function vatCalc(amount, rate, mode, inputVat) {
+  let vat, net;
+  if (mode === 'add') { vat = amount * rate; net = amount; }
+  else { vat = amount * rate / (1 + rate); net = amount - vat; }
+  const netPayable = rate === 0.15 ? Math.max(0, Math.round(vat - inputVat)) : null;
+  return { vat: Math.round(vat), net: Math.round(net), total: Math.round(net + vat), netPayable };
+}
+function turnoverRegime(turnover) {
+  if (turnover <= RULES.turnoverEnlistment) return { band: 'none', tax: 0 };
+  if (turnover <= RULES.vatRegistration) return { band: 'turnover', tax: Math.round(turnover * RULES.turnoverTaxRate) };
+  return { band: 'vat', tax: 0 };
+}
+/* CALC-END */
+const fmt = n => '৳' + Math.round(n).toLocaleString('en-IN');
+const $ = id => document.getElementById(id);
+const num = id => Math.max(0, Number($(id).value) || 0);
+
+let vatMode = 'add';
+function renderVat() {
+  const amount = num('vat-amount'), rate = Number($('vat-rate').value), input = num('vat-input');
+  const r = vatCalc(amount, rate, vatMode, input);
+  const pct = (rate * 100).toString().replace(/\.0+$/, '');
+  $('vat-out').innerHTML =
+    '<div class="row"><span>' + (vatMode === 'add' ? 'Net price' : 'Price without VAT') + '</span><b>' + fmt(r.net) + '</b></div>' +
+    '<div class="row"><span>VAT @ ' + pct + '%</span><b>' + fmt(r.vat) + '</b></div>' +
+    '<div class="row big"><span>' + (vatMode === 'add' ? 'Total (with VAT)' : 'Price you paid (VAT included)') + '</span><b>' + fmt(r.total) + '</b></div>' +
+    (r.netPayable !== null ? '<div class="row"><span>Net VAT payable after input credit</span><b>' + fmt(r.netPayable) + '</b></div>' : '');
+  $('vat-note').innerHTML = rate === 0.15
+    ? '<b>15% rate:</b> you can claim input tax credit — keep Mushak 6.3 invoices. Net VAT payable = output VAT minus input VAT.'
+    : '<b>Reduced rate (' + pct + '%):</b> no input tax credit at this rate. The VAT you pay on purchases cannot be deducted.';
+}
+function renderTurnover() {
+  const t = num('to-amount'), r = turnoverRegime(t);
+  let html;
+  if (r.band === 'none') html = '<div class="row big"><span>Below the enlistment threshold</span><b>No VAT / turnover tax</b></div><div class="row"><span>Annual turnover</span><b>' + fmt(t) + '</b></div>';
+  else if (r.band === 'turnover') html = '<div class="row big"><span>Enlist for turnover tax</span><b>' + fmt(r.tax) + ' / year</b></div><div class="row"><span>Rate</span><b>4% of turnover</b></div><div class="row"><span>Input credit</span><b>No</b></div><div class="row"><span>Action</span><b>Apply on e-VAT within 30 days</b></div>';
+  else html = '<div class="row big"><span>Register for VAT + get a BIN</span><b>15% (or reduced rate)</b></div><div class="row"><span>Input credit</span><b>Yes — at 15%</b></div><div class="row"><span>Action</span><b>Apply on e-VAT (Mushak 2.1) within 15 days</b></div>';
+  $('to-out').innerHTML = html;
+}
+function renderRebate() {
+  const taxable = num('rb-taxable');
+  const dps = Math.min(num('rb-dps'), RULES.dpsAnnualCap);
+  const eligible = dps + num('rb-life') + num('rb-mf') + num('rb-shares') + num('rb-pf');
+  const o = rebateOptimize(taxable, eligible);
+  if (o.gross === 0) {
+    $('rb-out').innerHTML = '<div class="row big"><span>No tax due</span><b>৳0</b></div><div class="row"><span>Taxable income</span><b>' + fmt(taxable) + '</b></div>';
+    $('rb-callout').innerHTML = 'Your taxable income is within the tax-free limit (Tk 4,00,000). No rebate is needed — but keep investing anyway; the money is yours.';
+    return;
+  }
+  const optimizedPayable = o.gross > 0 ? Math.max(o.gross - o.maxRebate, RULES.minimumTax) : 0;
+  const earlyBonusOpt = Math.min(Math.round(optimizedPayable * RULES.earlyFilingRate), RULES.earlyFilingCap);
+  const finalPayable = Math.max(optimizedPayable - earlyBonusOpt, o.gross > 0 ? RULES.minimumTax : 0);
+  $('rb-out').innerHTML =
+    '<div class="row"><span>Gross tax (by slab)</span><b>' + fmt(o.gross) + '</b></div>' +
+    '<div class="row"><span>Your eligible investment</span><b>' + fmt(eligible) + '</b></div>' +
+    '<div class="row"><span>Your rebate now</span><b>' + fmt(o.rebate) + '</b></div>' +
+    '<div class="row"><span>Maximum rebate possible</span><b>' + fmt(o.maxRebate) + '</b></div>' +
+    '<div class="row"><span>Tax payable now</span><b>' + fmt(o.payable) + '</b></div>' +
+    '<div class="row"><span>Early-filing bonus (Jul–Sep, 5%, max 25,000)</span><b>' + fmt(o.earlyBonus) + '</b></div>' +
+    '<div class="row big"><span>Tax payable if you file early + invest optimally</span><b>' + fmt(finalPayable) + '</b></div>';
+  $('rb-callout').innerHTML = o.extra > 0
+    ? 'Invest <b>' + fmt(o.extra) + '</b> more in DPS / life insurance / mutual funds and you save <b>' + fmt(o.extraSaving) + '</b> more tax. That money is not spent — it stays yours and earns a return. Effective cost of that investment: <b>' + fmt(o.extra - o.extraSaving) + '</b> for ' + fmt(o.extra) + ' of assets.'
+    : 'You already invest enough for the full rebate — <b>' + fmt(o.maxRebate) + '</b>. Investing more will not save extra tax (only the return on the investment itself).';
+}
+['vat-amount','vat-rate','vat-input'].forEach(id => $(id).addEventListener('input', renderVat));
+$('vat-add').addEventListener('click', () => { vatMode = 'add'; $('vat-add').setAttribute('aria-pressed','true'); $('vat-extract').setAttribute('aria-pressed','false'); renderVat(); });
+$('vat-extract').addEventListener('click', () => { vatMode = 'extract'; $('vat-extract').setAttribute('aria-pressed','true'); $('vat-add').setAttribute('aria-pressed','false'); renderVat(); });
+document.querySelectorAll('#vat-presets button').forEach(b => b.addEventListener('click', () => {
+  $('vat-rate').value = b.dataset.rate;
+  document.querySelectorAll('#vat-presets button').forEach(x => x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true'); renderVat();
+}));
+$('to-amount').addEventListener('input', renderTurnover);
+['rb-taxable','rb-dps','rb-life','rb-mf','rb-shares','rb-pf'].forEach(id => $(id).addEventListener('input', renderRebate));
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  document.documentElement.dataset.lang = b.dataset.set;
+  document.documentElement.lang = b.dataset.set === 'bn' ? 'bn' : 'en';
+  document.querySelectorAll('.lang button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+}));
+renderVat(); renderTurnover(); renderRebate();
+</script>
+</body>
+</html>
